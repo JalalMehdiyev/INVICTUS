@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="assets/js/config.js"></script>
 </head>
 
 <body>
@@ -168,7 +169,7 @@
         const token = localStorage.getItem('jwtToken');
         if (!token) window.location.href = "./login.html";
         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-        const baseUrl = "https://localhost:7196/api";
+        const baseUrl = CONFIG.API_BASE_URL;
 
         async function generatePlan(event) {
             event.preventDefault(); // Səhifənin yenilənməsinin qarşısını alır
@@ -238,7 +239,7 @@
             }
 
             try {
-                const response = await axios.post('https://localhost:7196/api/ai/save-plan',
+                const response = await axios.post(`${baseUrl}/ai/save-plan`,
                     {
                         PlanText: window.currentAiPlanText
                     },

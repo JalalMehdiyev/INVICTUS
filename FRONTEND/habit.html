@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="assets/css/dashboard-common.css" type="text/css">
     <link rel="stylesheet" href="assets/css/dashboard-pages.css" type="text/css">
     <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
+    <script src="assets/js/config.js"></script>
 </head>
 
 <body>
@@ -93,7 +94,7 @@
         // =========================================================
         // KONFİQURASİYA VƏ DƏYİŞƏNLƏR
         // =========================================================
-        const baseUrl = "https://localhost:7196"; // Portunu yoxla!
+        const baseUrl = CONFIG.API_ORIGIN;
         let allHabits = [];
         let currentView = 'active';
 

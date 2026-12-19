@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="assets/css/dashboard-common.css" type="text/css">
     <link rel="stylesheet" href="assets/css/dashboard-pages.css" type="text/css">
     <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
+    <script src="assets/js/config.js"></script>
 </head>
 
 <body>
@@ -93,7 +94,7 @@
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script>
         const token = localStorage.getItem('jwtToken');
-        const baseUrl = 'https://localhost:7196/api'; // DİQQƏT: Öz portunla əvəz et
+        const baseUrl = CONFIG.API_BASE_URL;
         const urlOrigin = new URL(baseUrl).origin;
 
         async function fetchLeaderboard() {

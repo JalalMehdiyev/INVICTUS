@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="assets/css/dashboard-common.css" type="text/css">
     <link rel="stylesheet" href="assets/css/dashboard-pages.css" type="text/css">
     <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
+    <script src="assets/js/config.js"></script>
 </head>
 
 <body>
@@ -154,7 +155,7 @@
 
         // Axios üçün default Header ayarı
         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-        const baseUrl = "https://localhost:7196/api/settings"; // Portu özünə uyğun yoxla!
+        const baseUrl = `${CONFIG.API_BASE_URL}/settings`;
 
         // Səhifə açılanda ayarları yüklə
         document.addEventListener('DOMContentLoaded', loadSettings);

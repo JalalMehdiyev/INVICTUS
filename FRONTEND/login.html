@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="assets/css/auth.css" type="text/css">
     <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="assets/js/config.js"></script>
 </head>
 
 <body>
@@ -270,7 +271,7 @@
             const password = document.getElementById('pass').value;
 
             // Backend URL (Portu dəqiqləşdir!)
-            const apiUrl = "https://localhost:7196/api/Auth/login";
+            const apiUrl = `${CONFIG.API_BASE_URL}/Auth/login`;
 
             try {
                 // 3. AXIOS ilə sorğu göndəririk
@@ -331,7 +332,7 @@
             if (!email) return;
 
             // Forgot Password API URL-i (Port Login-dəki ilə eynidir)
-            const forgotApiUrl = "https://localhost:7196/api/Auth/forgot-password";
+            const forgotApiUrl = `${CONFIG.API_BASE_URL}/Auth/forgot-password`;
 
             try {
                 // Backend-ə sorğu göndəririk

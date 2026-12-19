@@ -114,8 +114,9 @@ namespace Invictus.Application.Implementations.Services
             // 4. Dəyişiklikləri UnitOfWork ilə yadda saxlayırıq
             await _unitOfWork.SaveChangesAsync();
 
-            // 5. Test üçün linki Konsola yazdırırıq (Front-end Live Server portuna uyğunlaşdır)
-            string resetLink = $"http://127.0.0.1:5500/FRONTEND/reset-password.html?token={Uri.EscapeDataString(resetToken)}&email={user.Email}";
+            // 5. Reset linkini konfiqurasiyadan oxuyuruq (lokalda default Live Server)
+            var frontendBaseUrl = (_configuration["FrontendSettings:BaseUrl"] ?? "http://127.0.0.1:5500/FRONTEND").TrimEnd('/');
+            string resetLink = $"{frontendBaseUrl}/reset-password.html?token={Uri.EscapeDataString(resetToken)}&email={Uri.EscapeDataString(user.Email)}";
 
             string subject = "INVICTUS - Şifrə Sıfırlama";
             string emailBody = $@"

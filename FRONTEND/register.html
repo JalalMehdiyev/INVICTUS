@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="assets/css/style.css" type="text/css">
     <link rel="stylesheet" href="assets/css/auth.css" type="text/css">
     <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
+    <script src="assets/js/config.js"></script>
 </head>
 
 <body>
@@ -288,7 +289,7 @@
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script>
     const form = document.getElementById('registerForm');
-    const baseUrl = "https://localhost:7196"; // DİQQƏT: Öz portunu yoxla!
+    const baseUrl = CONFIG.API_ORIGIN;
 
     form.addEventListener('submit', async function (e) {
         e.preventDefault(); // Səhifənin yenilənməsinin qarşısını alırıq
