@@ -1,0 +1,161 @@
+/* =============================================
+   AUTH STYLES (Login & Register)
+   ============================================= */
+
+/* Login Section */
+.login-section {
+    background-color: #000000;
+    padding-top: 200px;
+    padding-bottom: 100px;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* Register Section */
+.register-section {
+    background-color: #000000;
+    padding-top: 180px;
+    padding-bottom: 100px;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.login-card {
+    background-color: #151515;
+    padding: 40px;
+    border-radius: 2px;
+    border-top: 3px solid #f36100;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    max-width: 500px;
+    width: 100%;
+}
+
+.login-title {
+    color: #ffffff;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.input-group-custom {
+    margin-bottom: 20px;
+}
+
+.input-group-custom label {
+    color: #a9a9a9;
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Input Style */
+.input-wrapper {
+    position: relative;
+}
+
+.input-group-custom input {
+    width: 100%;
+    height: 50px;
+    background-color: #222;
+    border: 1px solid #333;
+    color: #fff;
+    padding-left: 20px;
+    padding-right: 45px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.input-group-custom input:focus {
+    border-color: #f36100;
+    outline: none;
+}
+
+/* Toggle Password Eye Icon */
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a9a9a9;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+.toggle-password:hover {
+    color: #f36100;
+}
+
+/* Submit Button */
+.login1-btn {
+    background: #f36100;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    width: 100%;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.login-links {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.login-links a {
+    color: #a9a9a9;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.login-links a:hover {
+    color: #f36100;
+}
+
+.divider {
+    margin: 0 10px;
+    color: #333;
+}
+
+/* Checkbox Group (Register) */
+.check-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.check-group input {
+    width: 18px;
+    height: 18px;
+    accent-color: #f36100;
+    cursor: pointer;
+}
+
+.check-group label {
+    color: #a9a9a9;
+    font-size: 14px;
+    margin-left: 10px;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+/* Terms/Privacy links in register */
+.terms-link {
+    color: #f36100;
+}
+
+/* Sign-in link in register */
+.signin-link {
+    color: #f36100;
+    font-weight: bold;
+}

@@ -1,0 +1,22 @@
+# Visual Studio lazımsız faylları
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# VS Code (əgər işlədirsənsə)
+.vscode/
+
+# Node modules
+node_modules/
+
+# Gizli konfiqurasiya faylları
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+.env
+.env.*
+
+# İstifadəçi/test yükləmələri
+**/wwwroot/uploads/

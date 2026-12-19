@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Invictus AI Gym Template">
+    <meta name="keywords" content="Gym, unica, creative, html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>INVICTUS | My Habits</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/dashboard-common.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/dashboard-pages.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <a href="./index.html" class="sidebar-logo-link">
+            <div class="sidebar-logo-bar"></div>
+            <span class="sidebar-logo-text">INVICTUS</span>
+        </a>
+
+        <ul class="sidebar-menu">
+            <li><a href="./dashboard.html"><i class="fa fa-th-large"></i> Dashboard</a></li>
+            <li><a href="./my-plan.html"><i class="fa fa-calendar"></i> My Plan</a></li>
+            <li><a href="./habit.html" class="active"><i class="fa fa-calendar"></i> My Habits</a></li>
+            <li><a href="./statistics.html"><i class="fa fa-bar-chart"></i> Statistics</a></li>
+            <li><a href="./ai-coach.html"><i class="fa fa-bolt"></i> AI Coach</a></li>
+            <li><a href="./profile.html"><i class="fa fa-user"></i> Profile</a></li>
+            <li><a href="./leaderboard.html"><i class="fa fa-trophy"></i> Leaderboard</a></li>
+            <li><a href="./settings.html"><i class="fa fa-cog"></i> Settings</a></li>
+            <li><a href="./index.html" class="logout-btn"><i class="fa fa-sign-out"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+
+        <div class="top-bar">
+            <div>
+                <h4 data-i18n="makeplan" class="font-oswald">Make your habit `📝</h4>
+                <p data-i18n="welcomeMessage" class="habit-page-subtitle">Small habits create big results.</p>
+            </div>
+            <!-- <div class="user-info">
+                <div style="text-align: right; margin-right: 15px;">
+                    <span style="display: block; font-weight: bold;">İstifadəçi</span>
+                    <span style="font-size: 12px; color: #f36100;">MEMBER</span>
+                </div>
+                <div class="user-avatar">JM</div>
+            </div> -->
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+
+                <h4 data-i18n="addNewHabit" class="section-title">Add New Habit</h4>
+                <div class="add-habit-card">
+                    <div class="row">
+                        <div class="col-md-9">
+                            <input type="text" id="habitNameInput" class="custom-input"
+                                placeholder="For example: Morning 30-minute run...">
+                        </div>
+                        <div class="col-md-3">
+                            <button data-i18n="addHabit" onclick="addHabit()" class="btn-add">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex mb-3 habit-filter-bar">
+                    <a data-i18n="active" href="#" id="btnActive" onclick="filterHabits('active')" class="habit-filter-active">Active</a>
+                    <a data-i18n="archived" href="#" id="btnArchive" onclick="filterHabits('archived')" class="habit-filter-inactive">Archived</a>
+                </div>
+
+                <div id="habitsList">
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script>
+        // =========================================================
+        // KONFİQURASİYA VƏ DƏYİŞƏNLƏR
+        // =========================================================
+        const baseUrl = "https://localhost:7196"; // Portunu yoxla!
+        let allHabits = [];
+        let currentView = 'active';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. İlk iş AUTH yoxlamaqdır
+            const token = checkAuth();
+
+            if (token) {
+                loadHabits(); // Yalnız token varsa yüklə
+            }
+
+            // Enter düyməsi
+            document.getElementById("habitNameInput")
+                .addEventListener("keypress", function (event) {
+                    if (event.key === "Enter") {
+                        event.preventDefault();
+                        addHabit();
+                    }
+                });
+        });
+
+        // =========================================================
+        // AUTHENTICATION (GİRİŞ) YOXLAMASI
+        // =========================================================
+        function checkAuth() {
+            // DÜZƏLİŞ: 'token' yox, 'jwtToken' axtarırıq
+            const token = localStorage.getItem('jwtToken');
+
+            if (!token) {
+                console.warn("Token tapılmadı, Loginə yönləndirilir...");
+                window.location.href = "login.html";
+                return null;
+            }
+            return token;
+        }
+
+        function logout() {
+            // Çıxış edəndə də düzgün adı silmək lazımdır
+            localStorage.removeItem('jwtToken');
+            window.location.href = "login.html"; // Login səhifəsinin adı dəqiq belədir?
+        }
+
+        // =========================================================
+        // API SORĞULARI
+        // =========================================================
+
+        async function loadHabits() {
+            const listContainer = document.getElementById('habitsList');
+            const token = localStorage.getItem('jwtToken'); // DÜZƏLİŞ
+
+            if (!token) return; // checkAuth artıq yoxlayıb, amma hər ehtimala qarşı
+
+            listContainer.innerHTML = '<div class="text-center text-white mt-3"><i class="fa fa-spinner fa-spin"></i> Yüklənir...</div>';
+
+            try {
+                const response = await axios.get(`${baseUrl}/api/Habits?includeAll=true`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                allHabits = response.data;
+                renderHabits();
+
+            } catch (error) {
+                console.error("Yükləmə xətası:", error);
+                if (error.response && error.response.status === 401) {
+                    showToast("Sessiya bitib, yenidən daxil olun.", "error");
+                    setTimeout(() => logout(), 1500); // 401 gəlsə çıxış ver
+                } else {
+                    listContainer.innerHTML = '<p class="text-danger text-center">Məlumatları yükləmək mümkün olmadı.</p>';
+                }
+            }
+        }
+
+        async function addHabit() {
+            const input = document.getElementById('habitNameInput');
+            const name = input.value.trim();
+            const token = localStorage.getItem('jwtToken'); // DÜZƏLİŞ
+
+            if (!name) {
+                showToast("Zəhmət olmasa vərdiş adını yazın!", "error");
+                return;
+            }
+
+            try {
+                await axios.post(`${baseUrl}/api/Habits`,
+                    { name: name },
+                    { headers: { 'Authorization': `Bearer ${token}` } }
+                );
+
+                input.value = "";
+                await loadHabits();
+                filterHabits('active');
+
+            } catch (error) {
+                console.error(error);
+                showToast(error.response?.data?.message || "Xəta baş verdi.", "error");
+            }
+        }
+
+        async function deleteHabit(id) {
+            if (!confirm("Bu vərdişi arxivləmək istəyirsən?")) return;
+
+            const token = localStorage.getItem('jwtToken'); // DÜZƏLİŞ
+            try {
+                await axios.delete(`${baseUrl}/api/Habits/${id}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                loadHabits();
+            } catch (error) {
+                console.error(error);
+                showToast("Silinmə zamanı xəta oldu.", "error");
+            }
+        }
+
+        async function restoreHabit(name) {
+            const input = document.getElementById('habitNameInput');
+            input.value = name;
+            await addHabit();
+        }
+
+        async function toggleLog(id) {
+            const token = localStorage.getItem('jwtToken'); // DÜZƏLİŞ
+            try {
+                await axios.post(`${baseUrl}/api/Habits/log`,
+                    { habitId: id },
+                    { headers: { 'Authorization': `Bearer ${token}` } }
+                );
+                showToast("Vərdiş uğurla işarələndi!", "success");
+                loadHabits();
+            } catch (error) {
+                console.error(error);
+                showToast("Status dəyişdirilə bilmədi.", "error");
+            }
+        }
+
+        // =========================================================
+        // GÖRÜNÜŞ (RENDER) - DƏYİŞMƏYİB
+        // =========================================================
+
+        function filterHabits(view) {
+            currentView = view;
+
+            const activeBtn = document.getElementById('btnActive');
+            const archiveBtn = document.getElementById('btnArchive');
+
+            // Elementlər tapılmasa xəta verməsin
+            if (activeBtn && archiveBtn) {
+                if (view === 'active') {
+                    activeBtn.style.color = '#f36100';
+                    activeBtn.style.fontWeight = 'bold';
+                    archiveBtn.style.color = '#888';
+                    archiveBtn.style.fontWeight = 'normal';
+                } else {
+                    archiveBtn.style.color = '#f36100';
+                    archiveBtn.style.fontWeight = 'bold';
+                    activeBtn.style.color = '#888';
+                    activeBtn.style.fontWeight = 'normal';
+                }
+            }
+            renderHabits();
+        }
+
+        function renderHabits() {
+            const listContainer = document.getElementById('habitsList');
+            if (!listContainer) return;
+
+            listContainer.innerHTML = '';
+
+            const filtered = allHabits.filter(h => {
+                // Backenddən gələn adlandırma fərqli ola bilər (PascalCase vs camelCase)
+                const isDeletedStatus = (h.isDeleted !== undefined) ? h.isDeleted : h.IsDeleted;
+
+                if (currentView === 'active') return isDeletedStatus === false;
+                if (currentView === 'archived') return isDeletedStatus === true;
+                return false;
+            });
+
+            if (filtered.length === 0) {
+                listContainer.innerHTML = `<p style="color:#666; text-align:center; padding:20px;">
+            ${currentView === 'active' ? 'Aktiv vərdiş yoxdur.' : 'Arxiv boşdur.'}
+        </p>`;
+                return;
+            }
+
+            filtered.forEach(habit => {
+                // Property adlarını yoxlayırıq
+                const id = habit.id || habit.Id;
+                const name = habit.name || habit.Name;
+                const isCompletedToday = (habit.isCompletedToday !== undefined) ? habit.isCompletedToday : habit.IsCompletedToday;
+                const streak = (habit.currentStreak !== undefined) ? habit.currentStreak : (habit.CurrentStreak || 0);
+
+                let actionButton = '';
+                let leftIcon = '';
+                let nameStyle = 'color: #fff; font-size: 16px;';
+
+                if (currentView === 'active') {
+                    const checkColor = isCompletedToday ? '#28a745' : '#444';
+
+                    leftIcon = `
+                <div onclick="toggleLog(${id})" style="cursor:pointer; width: 35px; height: 35px; background: ${checkColor}; border-radius: 50%; margin-right: 15px; display:flex; align-items:center; justify-content:center; transition: all 0.3s;">
+                     <i class="fa fa-check" style="color: #fff; font-size: 14px;"></i>
+                </div>
+            `;
+
+                    actionButton = `
+                <div style="display:flex; align-items:center; gap: 10px;">
+                    <span style="color: #f36100; font-size: 14px; font-weight:bold;">
+                        <i class="fa fa-fire"></i> ${streak}
+                    </span>
+                    <button onclick="deleteHabit(${id})" class="btn btn-sm" style="background:transparent; border: 1px solid #ff4444; color: #ff4444; border-radius: 5px;">
+                        <i class="fa fa-trash"></i>
+                    </button>
+                </div>
+            `;
+                } else {
+                    nameStyle = 'color: #888; text-decoration: line-through;';
+                    leftIcon = `
+                <div style="width: 35px; height: 35px; background: #333; border-radius: 50%; margin-right: 15px; display:flex; align-items:center; justify-content:center;">
+                     <i class="fa fa-archive" style="color: #666;"></i>
+                </div>
+            `;
+                    actionButton = `
+                <button onclick="restoreHabit('${name}')" class="btn btn-sm" style="border: 1px solid #28a745; color: #28a745; background:transparent;">
+                    <i class="fa fa-refresh"></i> Bərpa Et
+                </button>
+            `;
+                }
+
+                const html = `
+            <div style="background: #151515; padding: 15px; border-radius: 8px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #333;">
+                <div style="display: flex; align-items: center;">
+                    ${leftIcon}
+                    <div>
+                        <h6 style="${nameStyle} margin:0;">${name}</h6>
+                        ${currentView === 'active' ? '<small style="color:#666; font-size:12px;">Gündəlik Hədəf</small>' : '<small style="color:#666;">Arxivlənib</small>'}
+                    </div>
+                </div>
+                ${actionButton}
+            </div>
+        `;
+                listContainer.insertAdjacentHTML('beforeend', html);
+            });
+        }
+    </script>
+    <script>
+        // 1. TƏRCÜMƏ LÜĞƏTİ VƏ DİL FUNKSİYASI
+        const translations = {
+            en: {
+                makeplan: "Make your plan 📝",
+                welcomeMessage: "Small habits create big results.",
+                addNewHabit: "Add New Habit",
+                addHabit: "Add",
+                active: "Active",
+                archived: "Archived"
+            },
+            az: {
+                makeplan: "Planınızı yaradın 📝",
+                welcomeMessage: "Kiçik vərdişlər böyük nəticələr yaradır.",
+                addNewHabit: "Yeni Vərdiş Əlavə Et",
+                addHabit: "Əlavə Et",
+                active: "Aktiv",
+                archived: "Arxivlənib"
+            }
+        };
+
+        function applyLanguage(lang) {
+            if (!translations[lang]) lang = "en";
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerText = translations[lang][key];
+                }
+            });
+        }
+
+        // 2. SƏHİFƏ YÜKLƏNƏNDƏ YADDAŞDAN DİLİ OXU VƏ TƏTBİQ ET
+        document.addEventListener('DOMContentLoaded', () => {
+            // Yaddaşda (localStorage) dil yoxdursa, 'en' qəbul et
+            const savedLang = localStorage.getItem('appLang') || 'en';
+            applyLanguage(savedLang);
+        });
+    </script>
+    <script src="assets/js/auth.js"></script>
+<script src="assets/js/toast.js"></script>
+</body>
+
+</html>

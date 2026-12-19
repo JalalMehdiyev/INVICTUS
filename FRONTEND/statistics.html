@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVICTUS | Statistics</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard-common.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/dashboard-pages.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body class="statistics-page">
+
+    <div class="sidebar">
+        <a href="./index.html" class="sidebar-logo-link">
+            <div class="sidebar-logo-bar"></div>
+            <span class="sidebar-logo-text">INVICTUS</span>
+        </a>
+        <ul class="sidebar-menu">
+            <li><a href="./dashboard.html"><i class="fa fa-th-large"></i> Dashboard</a></li>
+            <li><a href="./my-plan.html"><i class="fa fa-calendar"></i> My Plan</a></li>
+            <li><a href="./habit.html"><i class="fa fa-calendar"></i> My Habits</a></li>
+            <li><a href="./statistics.html" class="active"><i class="fa fa-bar-chart"></i> Statistics</a></li>
+            <li><a href="./ai-coach.html"><i class="fa fa-bolt"></i> AI Coach</a></li>
+            <li><a href="./profile.html"><i class="fa fa-user"></i> Profile</a></li>
+            <li><a href="./leaderboard.html"><i class="fa fa-trophy"></i> Leaderboard</a></li>
+            <li><a href="./settings.html"><i class="fa fa-cog"></i> Settings</a></li>
+            <li><a href="./index.html" class="logout-btn"><i class="fa fa-sign-out"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="container-fluid">
+
+            <h2 data-i18n="progress" class="stats-page-title">Progress Analytics
+            </h2>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span data-i18n="logweight">Log Weight</span>
+                            <i class="fa fa-pencil stat-header-icon"></i>
+                        </div>
+                        <div class="input-group-custom">
+                            <label data-i18n="date">Date</label>
+                            <input type="date" id="weightDate">
+                        </div>
+                        <div class="input-group-custom">
+                            <label data-i18n="weight">Weight (kg)</label>
+                            <input type="number" id="weightValue" placeholder="e.g. 85.5">
+                        </div>
+                        <button data-i18n="updategraph" class="add-weight-btn" onclick="addWeightData()">
+                            Update Graph <i class="fa fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="stat-card">
+                        <div class="stat-header" data-i18n="bodyweighthistory">Body Weight History (kg)</div>
+                        <div class="chart-container">
+                            <canvas id="weightChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+
+                <div class="col-lg-12">
+                    <div class="stat-card">
+                        <div class="stat-header" data-i18n="strengthgains">
+                            Strength Gains (Max Lifts)
+                        </div>
+
+                        <div class="custom-multiselect-container" style="position: relative; margin-bottom: 20px;">
+                            <button class="multiselect-btn" onclick="toggleExerciseDropdown()" style="width: 100%; background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 12px 15px; text-align: left; cursor: pointer; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; font-family: 'Oswald', sans-serif; text-transform: uppercase;">
+                                <span data-i18n="selectexercises">Select exercises to view</span>
+                                <i class="fa fa-caret-down"></i>
+                            </button>
+                            <div id="exerciseFilters" class="multiselect-dropdown" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: #222; border: 1px solid #333; border-top: none; max-height: 250px; overflow-y: auto; z-index: 100; padding: 5px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); border-bottom-left-radius: 4px; border-bottom-right-radius: 4px;">
+                                <span style="color:#888; font-size:13px; padding: 10px; display: block;">Məşqlər yüklənir...</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="strengthChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="stat-card">
+                        <div class="stat-header" data-i18n="monthlyfocus">
+                            Monthly Focus Split (%)
+                            <span class="stat-header-subtitle-orange" data-i18n="last30days">Last 30 Days</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="muscleChart"></canvas>
+                        </div>
+                        <div class="stat-footer-text" data-i18n="basedoncompletedsets">
+                            Based on your completed sets this month.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- AXIOS KONFİQURASİYASI ---
+        const API_BASE_URL = 'https://localhost:7196/api'; // <-- Port 7196 olaraq yeniləndi
+        const token = localStorage.getItem('jwtToken'); // <-- Token adı 'jwtToken' olaraq yeniləndi
+
+        const axiosInstance = axios.create({
+            baseURL: API_BASE_URL,
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        // --- 1. WEIGHT CHART ---
+        const ctxWeight = document.getElementById('weightChart').getContext('2d');
+        let weightChart = new Chart(ctxWeight, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Weight (kg)',
+                    data: [],
+                    borderColor: '#f36100',
+                    backgroundColor: 'rgba(243, 97, 0, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { grid: { color: '#333' } }, x: { grid: { display: false } } },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // Bazadan Çəki tarixçəsini çəkmək
+        async function loadWeightHistory() {
+            try {
+                const res = await axiosInstance.get('/statistics/weight-history');
+                const data = res.data;
+
+                weightChart.data.labels = data.map(d => d.dateLabel);
+                weightChart.data.datasets[0].data = data.map(d => d.weight);
+                weightChart.update();
+            } catch (error) {
+                console.error('Çəki tarixçəsi gətirilə bilmədi:', error);
+            }
+        }
+
+        // Yeni çəki əlavə etmək (Düyməyə basanda)
+        async function addWeightData() {
+            const dateVal = document.getElementById('weightDate').value;
+            const weightVal = document.getElementById('weightValue').value;
+
+            if (!dateVal || !weightVal) {
+                showToast("Zəhmət olmasa tarix və çəki məlumatlarını doldurun!", "error");
+                return;
+            }
+
+            try {
+                // Fərz edək ki, endpointin adı /statistics/weight -dir
+                await axiosInstance.post('/statistics/weight', {
+                    date: dateVal,
+                    weight: parseFloat(weightVal)
+                });
+                showToast("Uğurla yadda saxlanıldı!", "success");
+                loadWeightHistory(); // Qrafiki dərhal yeniləyirik
+            } catch (error) {
+                console.error(error);
+                showToast("Xəta baş verdi, yenidən cəhd edin.", "error");
+            }
+        }
+
+
+        // --- 2. INTERACTIVE STRENGTH CHART ---
+        const ctxStrength = document.getElementById('strengthChart').getContext('2d');
+        let strengthChart = new Chart(ctxStrength, {
+            type: 'bar',
+            data: {
+                labels: [],
+                datasets: [
+                    { label: 'Max Lift (kg)', data: [], backgroundColor: [], borderRadius: 4 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { grid: { color: '#333' } }, x: { grid: { display: false } } },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        const exerciseNamesMap = {
+            'Bench': 'Bench Press',
+            'Squat': 'Squat',
+            'Deadlift': 'Deadlift',
+            'OHP': 'Overhead Press',
+            'Row': 'Barbell Row'
+        };
+
+        const colorMap = {
+            'Bench': '#f36100', 'Squat': '#007bff', 'Deadlift': '#28a745', 'OHP': '#ffc107', 'Row': '#6f42c1'
+        };
+
+        // Bütün məşqləri plan-dan çəkirik
+        async function loadExercisesFromPlan() {
+            try {
+                const res = await axiosInstance.get('/ai/my-plan');
+                const plan = res.data;
+
+                // Bütün məşq adlarını toplayırıq (təkrarsız)
+                const allExercises = [];
+                plan.days.forEach(day => {
+                    day.exercises.forEach(ex => {
+                        if (!allExercises.includes(ex.exerciseName)) {
+                            allExercises.push(ex.exerciseName);
+                        }
+                    });
+                });
+
+                // Dinamik checkbox-lar yaradırıq
+                const filtersDiv = document.getElementById('exerciseFilters');
+                filtersDiv.innerHTML = '';
+
+                const colors = ['#f36100', '#007bff', '#28a745', '#ffc107', '#6f42c1', '#17a2b8', '#e83e8c', '#fd7e14', '#20c997'];
+
+                allExercises.forEach((name, i) => {
+                    const label = document.createElement('label');
+                    label.className = 'dropdown-filter-item';
+                    label.style = 'display: flex; align-items: center; padding: 10px 15px; margin: 0; cursor: pointer; transition: 0.2s; color: #fff; font-size: 14px;';
+                    label.onmouseover = () => label.style.backgroundColor = '#333';
+                    label.onmouseout = () => label.style.backgroundColor = 'transparent';
+                    label.innerHTML = `
+                <input type="checkbox" value="${name}" 
+                    style="accent-color:${colors[i % colors.length]}; width: 18px; height: 18px; margin-right: 12px; cursor: pointer;"
+                    onchange="updateStrengthChart()"> ${name}
+            `;
+                    filtersDiv.appendChild(label);
+                });
+
+                // İlk 3-ü avtomatik seçirik
+                const checkboxes = filtersDiv.querySelectorAll('input');
+                checkboxes.forEach((chk, i) => { if (i < 3) chk.checked = true; });
+
+                updateStrengthChart();
+
+            } catch (error) {
+                console.error('Məşqlər gətirilə bilmədi:', error);
+                document.getElementById('exerciseFilters').innerHTML =
+                    '<span style="color:#888; font-size:13px;">Plan tapılmadı. Əvvəlcə AI Coach-dan plan yarat.</span>';
+            }
+        }
+
+        async function updateStrengthChart() {
+            const checkboxes = document.querySelectorAll('#exerciseFilters input:checked');
+            
+            // Update button text to show selected count
+            const btnText = document.querySelector('.multiselect-btn span');
+            if (checkboxes.length === 0) {
+                btnText.innerText = "Heç biri seçilməyib";
+            } else if (checkboxes.length === 1) {
+                btnText.innerText = checkboxes[0].value;
+            } else {
+                btnText.innerText = checkboxes.length + " məşq seçildi";
+            }
+
+            const colors = ['#f36100', '#007bff', '#28a745', '#ffc107', '#6f42c1', '#17a2b8', '#e83e8c', '#fd7e14', '#20c997'];
+
+            let newLabels = [], currentData = [], bgColors = [];
+
+            for (let [i, chk] of [...checkboxes].entries()) {
+                const name = chk.value;
+                try {
+                    const res = await axiosInstance.get(`/statistics/strength-gains?exerciseName=${encodeURIComponent(name)}`);
+                    const history = res.data;
+
+                    newLabels.push(name.length > 12 ? name.substring(0, 12) + '...' : name);
+                    currentData.push(history?.length > 0 ? history[history.length - 1].maxWeight : 0);
+                    bgColors.push(colors[i % colors.length]);
+                } catch (e) {
+                    console.error(`${name} məlumatı gətirilə bilmədi`, e);
+                }
+            }
+
+            strengthChart.data.labels = newLabels;
+            strengthChart.data.datasets[0].data = currentData;
+            strengthChart.data.datasets[0].backgroundColor = bgColors;
+            strengthChart.update();
+        }
+
+        async function loadMuscleFocus() {
+            try {
+                const res = await axiosInstance.get('/statistics/muscle-focus?days=30');
+                const data = res.data;
+
+                // "Chest & Shoulders" → ["Chest", "Shoulders"] kimi ayırırıq
+                const splitData = {};
+                data.forEach(item => {
+                    const groups = item.muscleGroup
+                        .split(/[&,\/]/)         // &, , veya / ilə ayırırıq
+                        .map(g => g.trim())
+                        .filter(g => g.length > 0);
+
+                    const sharePerGroup = item.percentage / groups.length;
+                    groups.forEach(group => {
+                        splitData[group] = (splitData[group] || 0) + sharePerGroup;
+                    });
+                });
+
+                // Faizləri yuvarlaqlaşdırırıq
+                const labels = Object.keys(splitData);
+                const values = Object.values(splitData).map(v => Math.round(v));
+
+                muscleChart.data.labels = labels;
+                muscleChart.data.datasets[0].data = values;
+                muscleChart.update();
+
+            } catch (error) {
+                console.error('Əzələ qrafiki gətirilə bilmədi:', error);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (!token) {
+                window.location.href = './login.html';
+                return;
+            }
+            loadWeightHistory();
+            loadExercisesFromPlan();  // Strength chart-ı plan-dan yükləyir
+            loadMuscleFocus();
+
+            const savedLang = localStorage.getItem('appLang') || 'en';
+            applyLanguage(savedLang);
+        });
+
+
+        // --- 3. MUSCLE DISTRIBUTION CHART ---
+        const ctxMuscle = document.getElementById('muscleChart').getContext('2d');
+        let muscleChart = new Chart(ctxMuscle, {
+            type: 'doughnut',
+            data: {
+                labels: [],
+                datasets: [{
+                    data: [],
+                    backgroundColor: ['#f36100', '#007bff', '#28a745', '#ffc107', '#6f42c1', '#17a2b8', '#e83e8c'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right', labels: { color: '#ccc', font: { size: 12 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return ' ' + context.label + ': ' + context.raw + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+
+
+
+
+        // --- DROPDOWN TOGGLE LOGIC ---
+        function toggleExerciseDropdown() {
+            const dropdown = document.getElementById('exerciseFilters');
+            const icon = document.querySelector('.multiselect-btn i');
+            if (dropdown.style.display === 'none' || dropdown.style.display === '') {
+                dropdown.style.display = 'block';
+                icon.className = 'fa fa-caret-up';
+            } else {
+                dropdown.style.display = 'none';
+                icon.className = 'fa fa-caret-down';
+            }
+        }
+
+        // Dropdown xaricinə klikləndikdə onu bağlamaq
+        document.addEventListener('click', function(event) {
+            const container = document.querySelector('.custom-multiselect-container');
+            if (container && !container.contains(event.target)) {
+                document.getElementById('exerciseFilters').style.display = 'none';
+                document.querySelector('.multiselect-btn i').className = 'fa fa-caret-down';
+            }
+        });
+
+    </script>
+    <script>
+        // 1. TƏRCÜMƏ LÜĞƏTİ VƏ DİL FUNKSİYASI
+        const translations = {
+            en: {
+                progress: "Progress Analytics",
+                logweight: "Log Weight",
+                date: "Date",
+                weight: "Weight (kg)",
+                updategraph: "Update Graph",
+                bodyweighthistory: "Body Weight History (kg)",
+                strengthgains: "Strength Gains (Max Lifts)",
+                selectexercises: "Select exercises to view",
+                monthlyfocus: "Monthly Focus Split (%)",
+                last30days: "Last 30 Days",
+                basedoncompletedsets: "Based on your completed sets this month."
+            },
+            az: {
+                progress: "İrəliləmə Analitikası",
+                logweight: "Çəki Qeyd Et",
+                date: "Tarix",
+                weight: "Çəki (kg)",
+                updategraph: "Qrafiki Yenilə",
+                bodyweighthistory: "Bədən Çəkisi Tarixi (kg)",
+                strengthgains: "Güç Artışı (Ən Çox Yüklənmiş)",
+                selectexercises: "Görmək üçün məşq seçin",
+                monthlyfocus: "Aylıq Fokus Bölməsi (%)",
+                last30days: "Son 30 Gün",
+                basedoncompletedsets: "Bu ay tamamladığınız setlər əsasında."
+            }
+        };
+
+        function applyLanguage(lang) {
+            if (!translations[lang]) lang = "en";
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerText = translations[lang][key];
+                }
+            });
+        }
+
+        // 2. SƏHİFƏ YÜKLƏNƏNDƏ YADDAŞDAN DİLİ OXU VƏ TƏTBİQ ET
+        document.addEventListener('DOMContentLoaded', () => {
+            // Yaddaşda (localStorage) dil yoxdursa, 'en' qəbul et
+            const savedLang = localStorage.getItem('appLang') || 'en';
+            applyLanguage(savedLang);
+        });
+    </script>
+    <script src="assets/js/auth.js"></script>
+<script src="assets/js/toast.js"></script>
+</body>
+
+</html>

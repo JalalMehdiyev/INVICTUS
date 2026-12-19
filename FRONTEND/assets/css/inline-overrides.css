@@ -1,0 +1,578 @@
+/* =============================================
+   INLINE STYLE OVERRIDES
+   Classes to replace inline style="" attributes
+   ============================================= */
+
+/* --- LOGO STYLES (used in header, footer, sidebar) --- */
+
+.logo .logo-link,
+a.logo-link {
+    text-decoration: none;
+    display: flex !important;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.logo-bar {
+    width: 6px;
+    height: 35px;
+    background-color: #f36100;
+    margin-right: 12px;
+    transform: skew(-20deg);
+}
+
+.logo-text {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 3px;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* --- HEADER BUTTONS --- */
+.header-login-btn {
+    margin-right: 20px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.header-join-btn {
+    background: #f36100;
+    padding: 10px 25px;
+    border-radius: 2px;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+/* --- MOBILE MENU (Offcanvas) --- */
+.canvas-social-login {
+    font-size: 14px;
+    margin-right: 15px;
+}
+
+.canvas-social-join {
+    font-size: 14px;
+    color: #f36100;
+}
+
+/* --- INDEX PAGE: Process Section --- */
+.process-section {
+    background-color: #0b0b0b;
+}
+
+.process-section-label {
+    color: #f36100;
+}
+
+.process-section-heading {
+    color: #ffffff;
+}
+
+.process-step-number {
+    color: #f36100;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.process-step-title {
+    color: #ffffff;
+}
+
+.process-step-desc {
+    color: #a9a9a9;
+}
+
+/* --- INDEX PAGE: Data Driven Results Section --- */
+.results-section {
+    background-color: #0b0b0b;
+    padding: 80px 0;
+}
+
+.results-heading {
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.results-subtitle {
+    color: #888888;
+    font-style: italic;
+}
+
+.results-stat-number {
+    color: #f36100;
+    font-size: 60px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.results-stat-label {
+    color: #cccccc;
+    font-size: 18px;
+}
+
+/* --- FOOTER STYLES --- */
+.footer-description {
+    color: #a9a9a9;
+}
+
+.heart-icon {
+    color: #f36100;
+}
+
+/* --- CONTACT SECTION (Footer) --- */
+.contact-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.contact-row-last {
+    display: flex;
+    align-items: center;
+}
+
+.contact-icon {
+    color: #f36100;
+    font-size: 20px;
+    margin-right: 15px;
+}
+
+.contact-icon-email {
+    color: #f36100;
+    font-size: 16px;
+    margin-right: 15px;
+}
+
+.contact-text {
+    color: #a9a9a9;
+    margin: 0;
+}
+
+/* --- DASHBOARD PAGE Inline Overrides --- */
+.font-oswald {
+    font-family: 'Oswald', sans-serif;
+}
+
+.color-gray-888 {
+    color: #888;
+    margin: 0;
+}
+
+.text-right-mr15 {
+    text-align: right;
+    margin-right: 15px;
+}
+
+.display-block-bold {
+    display: block;
+    font-weight: bold;
+}
+
+.pro-member-label {
+    font-size: 12px;
+    color: #f36100;
+}
+
+.stat-card-subtitle {
+    font-size: 12px;
+    color: #a9a9a9;
+    margin-top: 5px;
+}
+
+.stat-card-no-padding {
+    padding: 0;
+    overflow: hidden;
+}
+
+.stat-card-loading {
+    padding: 20px;
+    text-align: center;
+    color: #888;
+}
+
+.motivation-card-bg {
+    background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+}
+
+.motivation-text {
+    color: #ccc;
+    font-style: italic;
+    font-size: 16px;
+}
+
+.motivation-author {
+    margin-top: 20px;
+    text-align: right;
+}
+
+.motivation-author-text {
+    color: #f36100;
+    font-weight: bold;
+}
+
+.premium-card {
+    text-align: center;
+    border-color: #f36100;
+    opacity: 0.7;
+}
+
+.premium-icon {
+    font-size: 40px;
+    color: #f36100;
+    margin-bottom: 10px;
+}
+
+.premium-desc {
+    font-size: 13px;
+    color: #888;
+}
+
+.coming-soon-badge {
+    display: inline-block;
+    background: #333;
+    color: #f36100;
+    font-size: 12px;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* --- AI COACH Inline Overrides --- */
+.ai-page-header-margin {
+    margin-bottom: 30px;
+}
+
+.ai-page-subtitle {
+    color: #888;
+}
+
+.form-section-icon {
+    color: #f36100;
+}
+
+/* --- LEADERBOARD Inline Overrides --- */
+.lb-page-title {
+    font-family: 'Oswald', sans-serif;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.lb-user-score-lg {
+    font-size: 28px;
+}
+
+.lb-streak-text {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #FFD700;
+}
+
+.lb-footer-rank {
+    display: flex;
+    align-items: center;
+}
+
+.lb-footer-rank-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+    color: #f36100;
+    margin-right: 20px;
+}
+
+.lb-footer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 15px;
+    border: 2px solid #f36100;
+    object-fit: cover;
+}
+
+.lb-footer-name {
+    margin: 0;
+    color: #fff;
+}
+
+.lb-footer-streak {
+    font-size: 12px;
+    color: #888;
+}
+
+.lb-footer-xp {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    color: #fff;
+}
+
+.lb-rank-item-name {
+    margin: 0;
+    color: #fff;
+}
+
+.lb-rank-item-location {
+    font-size: 12px;
+    color: #888;
+}
+
+/* --- MY PLAN Inline Overrides --- */
+.plan-header-row {
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.plan-header-desc {
+    color: #888;
+}
+
+.daily-summary-card {
+    background-color: #151515;
+    padding: 25px;
+    border-radius: 4px;
+}
+
+.daily-summary-title {
+    font-family: 'Oswald', sans-serif;
+    color: #fff;
+}
+
+.daily-summary-list {
+    list-style: none;
+    padding: 0;
+    color: #a9a9a9;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.daily-summary-list-item {
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.summary-value-white {
+    color: #fff;
+}
+
+.summary-value-orange {
+    color: #f36100;
+}
+
+.finish-workout-btn {
+    background: #28a745;
+    color: #fff;
+    width: 100%;
+    margin-top: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-family: 'Oswald', sans-serif;
+}
+
+.log-form-container {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding-right: 15px;
+}
+
+.log-form-input {
+    padding: 5px;
+    background: #222;
+    color: #fff;
+    border: 1px solid #333;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.log-form-input-sets {
+    width: 50px;
+}
+
+.log-form-input-weight {
+    width: 55px;
+}
+
+.log-form-input-reps {
+    width: 65px;
+}
+
+.ex-meta-note {
+    color: #888;
+    font-weight: normal;
+}
+
+/* --- PROFILE Inline Overrides --- */
+.profile-page-title {
+    font-family: 'Oswald', sans-serif;
+    margin-bottom: 30px;
+}
+
+.profile-streak-text {
+    color: #f36100;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.profile-xp-text {
+    color: #888;
+    font-size: 14px;
+}
+
+.profile-avatar-actions {
+    margin-top: 20px;
+}
+
+.password-section-align {
+    margin-top: 20px;
+    text-align: right;
+}
+
+.change-pass-btn-dark {
+    background-color: #333;
+}
+
+.save-section-align {
+    text-align: right;
+    margin-top: 10px;
+}
+
+/* --- SETTINGS Inline Overrides --- */
+.settings-page-title {
+    font-family: 'Oswald', sans-serif;
+    margin-bottom: 30px;
+}
+
+.settings-danger-header {
+    color: #ff4d4d;
+    border-color: #550000;
+}
+
+.settings-danger-header i {
+    color: #ff4d4d;
+}
+
+.settings-danger-title {
+    color: #ff4d4d;
+}
+
+.settings-row-no-border {
+    border-bottom: none;
+}
+
+.competing-note {
+    color: #f36100;
+    font-size: 11px;
+}
+
+.save-prefs-container {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.save-prefs-btn {
+    background-color: #f36100;
+    color: #fff;
+    padding: 10px 30px;
+    font-weight: bold;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+/* --- STATISTICS Inline Overrides --- */
+.stats-page-title {
+    font-family: 'Oswald', sans-serif;
+    margin-bottom: 30px;
+}
+
+.stat-header-icon {
+    color: #f36100;
+}
+
+.stat-header-subtitle {
+    font-size: 12px;
+    color: #888;
+    text-transform: none;
+}
+
+.stat-header-subtitle-orange {
+    font-size: 12px;
+    color: #f36100;
+}
+
+.stat-footer-text {
+    text-align: center;
+    margin-top: 10px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* --- HABIT PAGE Inline Overrides --- */
+.habit-page-subtitle {
+    color: #888;
+    margin: 0;
+}
+
+.habit-filter-bar {
+    gap: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.habit-filter-active {
+    text-decoration: none;
+    color: #f36100;
+    font-weight: bold;
+}
+
+.habit-filter-inactive {
+    text-decoration: none;
+    color: #888;
+}
+
+/* --- STAT VALUE FONT SIZE OVERRIDE (dashboard last workout) --- */
+.stat-value-sm {
+    font-size: 24px;
+}
+
+/* --- CUSTOM TOAST NOTIFICATION --- */
+.custom-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #151515;
+    color: #fff;
+    padding: 15px 25px;
+    border-left: 4px solid #f36100;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    z-index: 9999;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.custom-toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.custom-toast.error {
+    border-left-color: #e53935;
+}
+
+.custom-toast.success {
+    border-left-color: #f36100;
+}

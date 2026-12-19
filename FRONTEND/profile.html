@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVICTUS | My Profile</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard-common.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/dashboard-pages.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
+</head>
+
+<body>
+    <input type="file" id="imageUploadInput" hidden accept="image/png, image/jpeg">
+
+    <div class="sidebar">
+        <a href="./index.html" class="sidebar-logo-link">
+            <div class="sidebar-logo-bar"></div>
+            <span class="sidebar-logo-text">INVICTUS</span>
+        </a>
+        <ul class="sidebar-menu">
+            <li><a href="./dashboard.html"><i class="fa fa-th-large"></i> Dashboard</a></li>
+            <li><a href="./my-plan.html"><i class="fa fa-calendar"></i> My Plan</a></li>
+            <li><a href="./habit.html"><i class="fa fa-calendar"></i> My Habits</a></li>
+            <li><a href="./statistics.html"><i class="fa fa-bar-chart"></i> Statistics</a></li>
+            <li><a href="./ai-coach.html"><i class="fa fa-bolt"></i> AI Coach</a></li>
+            <li><a href="./profile.html" class="active"><i class="fa fa-user"></i> Profile</a></li>
+            <li><a href="./leaderboard.html"><i class="fa fa-trophy"></i> Leaderboard</a></li>
+            <li><a href="./settings.html"><i class="fa fa-cog"></i> Settings</a></li>
+            <li><a href="./index.html" class="logout-btn"><i class="fa fa-sign-out"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="container-fluid">
+
+            <h2 data-i18n="accountsettings" class="profile-page-title">Account
+                Settings</h2>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="profile-card avatar-box">
+                        <img src="assets/img/team/team-1.jpg" alt="Profile" class="avatar-img" id="avatarImage">
+                        <h4 data-i18n="loading" id="displayFullName" class="font-oswald" style="color: #fff;">Loading...
+                        </h4>
+                        <span class="rank-badge">Elite Member</span>
+
+                        <div class="profile-avatar-actions">
+                            <p class="profile-streak-text">🔥
+                                Streak: <span id="displayStreak">0</span> days</p>
+                            <p class="profile-xp-text">Total XP: <span id="displayXp">0</span></p>
+                            <button data-i18n="changephoto" class="upload-btn"
+                                onclick="document.getElementById('imageUploadInput').click()">
+                                <i class="fa fa-camera"></i> Change Photo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <form id="profileForm" onsubmit="updateProfile(event)">
+
+                        <div class="profile-card">
+                            <h5 data-i18n="personaldetails" class="section-header">Personal Details</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="fullname">Full Name</label>
+                                        <input type="text" id="inputFullName" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="email">Email Address</label>
+                                        <input type="email" id="inputEmail">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="phonenumber">Phone Number</label>
+                                        <input type="text" id="inputPhone">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="location">Location</label>
+                                        <input type="text" id="inputLocation">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-card">
+                            <h5 data-i18n="physicalstats" class="section-header">Physical Stats</h5>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="weight">Weight (kg)</label>
+                                        <input type="number" id="inputWeight" step="0.1">
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="height">Height (cm)</label>
+                                        <input type="number" id="inputHeight" step="0.1">
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="age">Age</label>
+                                        <input type="number" id="inputAge">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-card">
+                            <h5 data-i18n="security" class="section-header">Security</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="currentpassword">Current Password</label>
+                                        <input type="password" id="inputCurrentPassword"
+                                            placeholder="Cari şifrənizi yazın">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="newpassword">New Password</label>
+                                        <input type="password" id="inputNewPassword" placeholder="Yeni şifrəni yazın">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="password-section-align">
+                                <button data-i18n="updatepassword" type="button" class="save-btn change-pass-btn-dark" id="changePassBtn"
+                                    onclick="changePassword()">Update Password</button>
+                            </div>
+                        </div>
+                </div>
+                <!-- SAVE BUTTON -->
+                <div class="save-section-align">
+                    <button data-i18n="saveChanges" type="submit" class="save-btn" id="saveBtn">
+                        <i class="fa fa-check"></i> Save Changes
+                    </button>
+                </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        const token = localStorage.getItem('jwtToken');
+
+        // DİQQƏT: Öz backend portunu bura yazmağı unutma!
+        const baseUrl = 'https://localhost:7196/api';
+
+        document.addEventListener('DOMContentLoaded', fetchProfile);
+
+        async function fetchProfile() {
+            if (!token) {
+                showToast("Zəhmət olmasa, sistemə daxil olun!", "error");
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1500);
+                return;
+            }
+
+            try {
+                const response = await axios.get(`${baseUrl}/profile`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = response.data;
+
+                // Sol tərəfi doldururuq
+                document.getElementById('displayFullName').innerText = data.fullName || 'Ad daxil edilməyib';
+                document.getElementById('displayXp').innerText = data.totalXP || 0;
+                document.getElementById('displayStreak').innerText = data.streakDays || 0;
+
+                // Form inputlarını doldururuq
+                document.getElementById('inputFullName').value = data.fullName || '';
+                document.getElementById('inputEmail').value = data.emailAddress || '';
+                document.getElementById('inputPhone').value = data.phoneNumber || '';
+                document.getElementById('inputLocation').value = data.location || '';
+                document.getElementById('inputWeight').value = data.weight || '';
+                document.getElementById('inputHeight').value = data.height || '';
+                document.getElementById('inputAge').value = data.age || '';
+                if (data.profileImageUrl) {
+                    const urlOrigin = new URL(baseUrl).origin;
+                    document.getElementById('avatarImage').src = urlOrigin + data.profileImageUrl;
+                } else {
+                    // İstifadəçinin baş hərflərindən avtomatik avatar
+                    const name = data.fullName || "User";
+                    document.getElementById('avatarImage').src =
+                        `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=f36100&color=fff&size=150&bold=true&font-size=0.4`;
+                }
+
+            } catch (error) {
+                console.error("Profil yüklənərkən xəta:", error);
+            }
+        }
+
+
+
+        // Şəkil seçiləndə işə düşən funksiya
+        document.getElementById('imageUploadInput').addEventListener('change', async function (event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Fayl göndərmək üçün FormData istifadə etməliyik
+            const formData = new FormData();
+            formData.append('file', file); // Backend-dəki parametr adı ilə eyni olmalıdır (IFormFile file)
+
+            // Düymənin mətnini dəyişək ki, istifadəçi yükləndiyini bilsin
+            const uploadBtn = document.querySelector('.upload-btn');
+            const originalBtnText = uploadBtn.innerHTML;
+            uploadBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Yüklənir...';
+            uploadBtn.disabled = true;
+
+            try {
+                const response = await axios.post(`${baseUrl}/profile/upload-photo`, formData, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'multipart/form-data' // Fayl göndərərkən bu başlıq mütləqdir
+                    }
+                });
+
+                // Uğurlu oldu! Serverdən gələn yeni şəklin yolu ilə avatarı yeniləyirik
+                // Diqqət: Gələn yol "/uploads/..." kimidir, bizə tam URL lazımdır
+                const newImageUrl = response.data.imageUrl;
+                // API URL-nin kökünü tapırıq (məsələn https://localhost:7198)
+                const urlOrigin = new URL(baseUrl).origin;
+                document.getElementById('avatarImage').src = urlOrigin + newImageUrl;
+
+                showToast("Profil şəkli uğurla dəyişdirildi!", "success");
+
+            } catch (error) {
+                console.error("Şəkil yüklənmə xətası:", error);
+                showToast(error.response?.data || "Şəkli yükləmək mümkün olmadı.", "error");
+            } finally {
+                // Düyməni əvvəlki halına qaytar
+                uploadBtn.innerHTML = originalBtnText;
+                uploadBtn.disabled = false;
+                // İnputu təmizlə ki, eyni şəkli yenidən seçmək olsun
+                event.target.value = '';
+            }
+        });
+
+        async function updateProfile(event) {
+            event.preventDefault();
+            const btn = document.getElementById('saveBtn');
+            btn.innerText = "Yadda saxlanılır...";
+
+            const payload = {
+                fullName: document.getElementById('inputFullName').value,
+                emailAddress: document.getElementById('inputEmail').value,
+                phoneNumber: document.getElementById('inputPhone').value,
+                location: document.getElementById('inputLocation').value,
+                weight: parseFloat(document.getElementById('inputWeight').value) || null,
+                height: parseFloat(document.getElementById('inputHeight').value) || null,
+                age: parseInt(document.getElementById('inputAge').value) || null
+            };
+
+            try {
+                await axios.put(`${baseUrl}/profile`, payload, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                showToast("Profil məlumatları uğurla yadda saxlanıldı! ✅", "success");
+                fetchProfile(); // Yenilənmiş məlumatları anında ekranda görmək üçün
+
+            } catch (error) {
+                console.error("Yenilənmə xətası:", error);
+                showToast("Məlumatları yeniləyərkən xəta baş verdi.", "error");
+            } finally {
+                btn.innerText = "Save Changes";
+            }
+        }
+        // Şifrəni dəyişmək üçün funksiya
+        async function changePassword() {
+            const currentPassword = document.getElementById('inputCurrentPassword').value;
+            const newPassword = document.getElementById('inputNewPassword').value;
+
+            // Xanaların boş olub-olmadığını yoxlayırıq
+            if (!currentPassword || !newPassword) {
+                showToast("Zəhmət olmasa, həm cari, həm də yeni şifrəni daxil edin.", "error");
+                return;
+            }
+
+            const btn = document.getElementById('changePassBtn');
+            btn.innerText = "Gözləyin...";
+            btn.disabled = true;
+
+            try {
+                await axios.put(`${baseUrl}/profile/change-password`, {
+                    currentPassword: currentPassword,
+                    newPassword: newPassword
+                }, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                showToast("Şifrəniz uğurla dəyişdirildi! 🔐", "success");
+
+                // Uğurlu olduqdan sonra inputları təmizləyirik
+                document.getElementById('inputCurrentPassword').value = '';
+                document.getElementById('inputNewPassword').value = '';
+
+            } catch (error) {
+                console.error("Şifrə dəyişmə xətası:", error);
+
+                // Backend-dən BadRequest içində göndərdiyimiz xətanı istifadəçiyə göstəririk
+                const errorMessage = error.response?.data?.message || error.response?.data || "Şifrəni dəyişmək mümkün olmadı.";
+                showToast(errorMessage, "error");
+            } finally {
+                // Düyməni əvvəlki halına qaytarırıq
+                btn.innerText = "Update Password";
+                btn.disabled = false;
+            }
+        }
+    </script>
+    <script>
+        // 1. TƏRCÜMƏ LÜĞƏTİ VƏ DİL FUNKSİYASI
+        const translations = {
+            en: {
+                accountsettings: "Account Settings",
+                changephoto: "Change Photo",
+                personaldetails: "Personal Details",
+                loading: "Loading...",
+                fullname: "Full Name",
+                email: "Email Address",
+                phonenumber: "Phone Number",
+                location: "Location",
+                physicalstats: "Physical Stats",
+                weight: "Weight (kg)",
+                height: "Height (cm)",
+                age: "Age",
+                security: "Security",
+                currentpassword: "Current Password",
+                newpassword: "New Password",
+                updatepassword: "Update Password",
+                saveChanges: "Save Changes"
+            },
+            az: {
+                accountsettings: "Hesab Tənzimləmələri",
+                changephoto: "Şəkli Dəyiş",
+                personaldetails: "Şəxsi Məlumatlar",
+                loading: "Yüklənir...",
+                fullname: "Ad və Soyad",
+                email: "E-poçt Ünvanı",
+                phonenumber: "Telefon Nömrəsi",
+                location: "Məkan",
+                physicalstats: "Fiziki Göstəricilər",
+                weight: "Çəki (kq)",
+                height: "Boy (sm)",
+                age: "Yaş",
+                security: "Təhlükəsizlik",
+                currentpassword: "Cari Şifrə",
+                newpassword: "Yeni Şifrə",
+                updatepassword: "Şifrəni Yenilə",
+                saveChanges: "Dəyişiklikləri Yadda Saxla"
+            }
+        };
+
+        function applyLanguage(lang) {
+            if (!translations[lang]) lang = "en";
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerText = translations[lang][key];
+                }
+            });
+        }
+
+        // 2. SƏHİFƏ YÜKLƏNƏNDƏ YADDAŞDAN DİLİ OXU VƏ TƏTBİQ ET
+        document.addEventListener('DOMContentLoaded', () => {
+            // Yaddaşda (localStorage) dil yoxdursa, 'en' qəbul et
+            const savedLang = localStorage.getItem('appLang') || 'en';
+            applyLanguage(savedLang);
+        });
+    </script>
+    <script src="assets/js/auth.js"></script>
+<script src="assets/js/toast.js"></script>
+</body>
+
+</html>

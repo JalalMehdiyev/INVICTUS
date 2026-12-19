@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVICTUS | Settings</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard-common.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/dashboard-pages.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <a href="./index.html" class="sidebar-logo-link">
+            <div class="sidebar-logo-bar"></div>
+            <span class="sidebar-logo-text">INVICTUS</span>
+        </a>
+        <ul class="sidebar-menu">
+            <li><a href="./dashboard.html"><i class="fa fa-th-large"></i> Dashboard</a></li>
+            <li><a href="./my-plan.html"><i class="fa fa-calendar"></i> My Plan</a></li>
+            <li><a href="./habit.html"><i class="fa fa-calendar"></i> My Habits</a></li>
+            <li><a href="./statistics.html"><i class="fa fa-bar-chart"></i> Statistics</a></li>
+            <li><a href="./ai-coach.html"><i class="fa fa-bolt"></i> AI Coach</a></li>
+            <li><a href="./profile.html"><i class="fa fa-user"></i> Profile</a></li>
+            <li><a href="./leaderboard.html"><i class="fa fa-trophy"></i> Leaderboard</a></li>
+            <li><a href="./settings.html" class="active"><i class="fa fa-cog"></i> Settings</a></li>
+            <li><a href="./index.html" class="logout-btn"><i class="fa fa-sign-out"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="container-fluid">
+
+            <h2 data-i18n="appSettings" class="settings-page-title">Application
+                Settings</h2>
+
+            <div class="row">
+
+                <div class="col-lg-12">
+                    <div class="settings-card">
+                        <h5 data-i18n="sysPrefs" class="settings-header"><i class="fa fa-sliders"></i> System
+                            Preferences</h5>
+
+                        <!-- <div class="setting-row">
+                            <div class="setting-info">
+                                <h6 data-i18n="measurementUnits">Measurement Units</h6>
+                                <p data-i18n="setUnitsDesc">Set your default weight and height units.</p>
+                            </div>
+                            <div>
+                                <select id="unitSelect" class="custom-select">
+                                    <option value="Metric">Metric (kg/cm)</option>
+                                    <option value="Imperial">Imperial (lbs/ft)</option>
+                                </select>
+                            </div>
+                        </div> -->
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <h6 data-i18n="language">Language</h6>
+                                <p data-i18n="chooseLanguage">Choose your preferred interface language.</p>
+                            </div>
+                            <div>
+                                <select id="langSelect" class="custom-select">
+                                    <option value="en">English</option>
+                                    <option value="az">Azerbaijani</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <h6 data-i18n="emailReports">Email Reports</h6>
+                                <p data-i18n="receiveWeeklySummary">Receive motivational messages via email.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="emailToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="settings-card">
+                        <h5 data-i18n="privacy" class="settings-header"><i class="fa fa-lock"></i> Privacy & Social</h5>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <h6 data-i18n="publicProfile">Public Profile (Leaderboard)</h6>
+                                <p data-i18n="showOnLeaderboard">Show my stats on the Global Leaderboard. <br><span class="competing-note" data-i18n="competing">*Competing
+                                        increases motivation!</span>
+                                </p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="publicToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <h6 data-i18n="aiAnalysis">AI Analysis</h6>
+                                <p data-i18n="allowAIAnalysis">Allow AI to analyze workout logs for better suggestions.
+                                </p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="aiToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-card danger-zone">
+                        <h5 data-i18n="dangerZone" class="settings-header settings-danger-header"><i class="fa fa-exclamation-triangle settings-danger-title"></i> Danger Zone</h5>
+
+                        <div class="setting-row settings-row-no-border">
+                            <div class="setting-info">
+                                <h6 class="settings-danger-title" data-i18n="deleteAccount">Delete Account</h6>
+                                <p data-i18n="deleteAccountDesc">Permanently remove your account and all data.</p>
+                            </div>
+                            <button data-i18n="deleteBtn" id="deleteAccountBtn" class="danger-btn">DELETE
+                                ACCOUNT</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="save-prefs-container">
+        <button data-i18n="savePrefs" id="saveSettingsBtn" class="btn save-prefs-btn">
+            Save Preferences
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script>
+        // 1. Token yoxlanışı (İstifadəçi daxil olmayıbsa loginə yönləndir)
+        const token = localStorage.getItem('jwtToken');
+        if (!token) {
+            window.location.href = "./login.html";
+        }
+
+        // Axios üçün default Header ayarı
+        axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+        const baseUrl = "https://localhost:7196/api/settings"; // Portu özünə uyğun yoxla!
+
+        // Səhifə açılanda ayarları yüklə
+        document.addEventListener('DOMContentLoaded', loadSettings);
+
+        // --- Ayarları Bazadan Gətirən Funksiya ---
+        async function loadSettings() {
+            try {
+                const response = await axios.get(`${baseUrl}/get-settings`);
+                const data = response.data;
+
+                // Dəyərləri HTML elementlərinə mənimsədirik
+                document.getElementById('langSelect').value = data.language || "en";
+                localStorage.setItem('appLang', data.language || "en");
+                // const unitSelect = document.getElementById('unitSelect');
+                // if (unitSelect) {
+                //     unitSelect.value = data.measurementUnit || "Metric";
+                // }
+                document.getElementById('emailToggle').checked = data.emailReports;
+                document.getElementById('publicToggle').checked = data.publicProfile;
+                document.getElementById('aiToggle').checked = data.aiAnalysis;
+                // Seçilmiş dili tətbiq edirik
+                applyLanguage(localStorage.getItem('appLang'));
+                // applyLanguage(data.language || "en");
+            } catch (error) {
+                console.error("Ayarları yükləyərkən xəta baş verdi:", error);
+            }
+        }
+
+        // --- Ayarları Yadda Saxlayan Funksiya ---
+        document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
+            // Düyməni sıxanda dəyərləri oxuyuruq
+            const payload = {
+                // MeasurementUnit: unitSelect ? unitSelect.value : "Metric",
+                MeasurementUnit: "Metric",
+                Language: document.getElementById('langSelect').value,
+                EmailReports: document.getElementById('emailToggle').checked,
+                PublicProfile: document.getElementById('publicToggle').checked,
+                AiAnalysis: document.getElementById('aiToggle').checked
+            };
+
+            try {
+                await axios.put(`${baseUrl}/update-settings`, payload);
+                // applyLanguage(payload.Language);
+                localStorage.setItem('appLang', payload.Language); // YENİ: Yeni dili yaddaşa yaz
+                applyLanguage(payload.Language);
+                localStorage.setItem('emailReports', payload.EmailReports);
+                localStorage.setItem('publicProfile', payload.PublicProfile);
+                localStorage.setItem('aiAnalysis', payload.AiAnalysis);
+
+                showToast("Settings successfully updated! ⚙️", "success");
+            } catch (error) {
+                console.error(error);
+                showToast("Error saving settings. Please try again.", "error");
+            }
+        });
+
+        // --- Danger Zone: Hesabı Silmək ---
+        document.getElementById('deleteAccountBtn').addEventListener('click', async () => {
+            const confirmDelete = confirm("Are you sure? This action CANNOT be undone. All your workout data, habits, and XP will be lost forever.");
+
+            if (confirmDelete) {
+                try {
+                    await axios.delete(`${baseUrl}/delete-account`);
+                    showToast("Account successfully deleted. Goodbye! 👋", "success");
+
+                    // Tokeni sil və qeydiyyat səhifəsinə at
+                    localStorage.removeItem('jwtToken');
+                    setTimeout(() => {
+                        window.location.href = "./register.html";
+                    }, 1500);
+                } catch (error) {
+                    console.error(error);
+                    showToast("Error deleting account.", "error");
+                }
+            }
+        });
+
+        // Logout düyməsi üçün ümumi funksiya (Sol menyudakı logout üçün)
+        const logoutBtn = document.querySelector('.logout-btn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('jwtToken');
+                window.location.href = "./login.html";
+            });
+        }
+        // 1. Tərcümə Lüğəti (İngilis və Azərbaycan dilləri üçün)
+        const translations = {
+            en: {
+                appSettings: "Application Settings",
+                sysPrefs: "System Preferences",
+                measurementUnits: "Measurement Units",
+                setUnitsDesc: "Set your default weight and height units.",
+                language: "Language",
+                chooseLanguage: "Choose your preferred interface language.",
+                emailReports: "Email Reports",
+                receiveWeeklySummary: "Receive motivational messages via email.",
+                privacy: "Privacy & Social",
+                publicProfile: "Public Profile (Leaderboard)",
+                showOnLeaderboard: "Show my stats on the Global Leaderboard.",
+                competing: "*Competing increases motivation!",
+                aiAnalysis: "AI Analysis",
+                allowAIAnalysis: "Allow AI to analyze workout logs for better suggestions.",
+                dangerZone: "Danger Zone",
+                deleteAccount: "Delete Account",
+                deleteAccountDesc: "Permanently remove your account and all data.",
+                deleteBtn: "DELETE ACCOUNT",
+                savePrefs: "Save Preferences"
+            },
+            az: {
+                appSettings: "Tətbiq Tənzimləmələri",
+                sysPrefs: "Sistem Seçimləri",
+                measurementUnits: "Ölçü Vahidləri",
+                setUnitsDesc: "Varsayılan çəki və boy vahidlərinizi seçin.",
+                language: "Dil",
+                chooseLanguage: "İstədiyiniz interfeys dilini seçin.",
+                emailReports: "E-poçt Bildirişləri",
+                receiveWeeklySummary: "Motivasiya mesajlarını e-poçt vasitəsilə qəbul et.",
+                privacy: "Məxfilik və Sosial",
+                publicProfile: "Açıq Profil (Liderlik Cədvəli)",
+                showOnLeaderboard: "Statistikalarımı Qlobal Liderlər Cədvəlində göstər.",
+                competing: "*Rəqabət motivasiyanı artırır!",
+                aiAnalysis: "AI Analizi",
+                allowAIAnalysis: "Daha optimal tövsiyələr almaq üçün süni intellektin məşq qeydlərini analiz etməsinə icazə ver.",
+                dangerZone: "Təhlükəli Zona",
+                deleteAccount: "Hesabı Sil",
+                deleteAccountDesc: "Hesabınızı və bütün məlumatlarınızı daimi olaraq silin.",
+                deleteBtn: "HESABI SİL",
+                savePrefs: "Seçimləri Yadda Saxla"
+            }
+        };
+
+        // 2. Dili səhifəyə tətbiq edən funksiya
+        function applyLanguage(lang) {
+            // Əgər seçilən dil lüğətdə yoxdursa, ingiliscədə saxla
+            if (!translations[lang]) lang = "en";
+
+            // HTML-dəki bütün data-i18n olan elementləri tap və lüğətdən sözləri dəyiş
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerText = translations[lang][key];
+                }
+            });
+        }
+    </script>
+    <script src="assets/js/auth.js"></script>
+<script src="assets/js/toast.js"></script>
+</body>
+
+</html>

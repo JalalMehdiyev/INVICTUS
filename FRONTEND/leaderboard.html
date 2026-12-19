@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVICTUS | Leaderboard</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard-common.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/dashboard-pages.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <a href="./index.html" class="sidebar-logo-link">
+            <div class="sidebar-logo-bar"></div>
+            <span class="sidebar-logo-text">INVICTUS</span>
+        </a>
+        <ul class="sidebar-menu">
+            <li><a href="./dashboard.html"><i class="fa fa-th-large"></i> Dashboard</a></li>
+            <li><a href="./my-plan.html"><i class="fa fa-calendar"></i> My Plan</a></li>
+            <li><a href="./habit.html"><i class="fa fa-calendar"></i> My Habits</a></li>
+            <li><a href="./statistics.html"><i class="fa fa-bar-chart"></i> Statistics</a></li>
+            <li><a href="./ai-coach.html"><i class="fa fa-bolt"></i> AI Coach</a></li>
+            <li><a href="./profile.html"><i class="fa fa-user"></i> Profile</a></li>
+            <li><a href="#" class="active"><i class="fa fa-trophy"></i> Leaderboard</a></li>
+            <li><a href="./settings.html"><i class="fa fa-cog"></i> Settings</a></li>
+            <li><a href="./index.html" class="logout-btn"><i class="fa fa-sign-out"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content leaderboard-main-content">
+        <div class="container-fluid">
+
+            <h2 data-i18n="globalrankings" class="lb-page-title">Global Rankings</h2>
+
+            <div class="lb-switch">
+                <button data-i18n="xppoints" class="active">XP Points</button>
+            </div>
+
+            <div class="podium-container">
+                <div class="podium-card rank-2" id="podium2">
+                    <img src="" class="podium-avatar" id="imgRank2">
+                    <h5 data-i18n="loading1" class="user-name" id="nameRank2">Loading...</h5>
+                    <p data-i18n="silver" class="user-badge">Silver</p>
+                    <div class="user-score" id="xpRank2">0 XP</div>
+                </div>
+
+                <div class="podium-card rank-1" id="podium1">
+                    <i class="fa fa-crown crown-icon"></i>
+                    <img src="" class="podium-avatar" id="imgRank1">
+                    <h5 data-i18n="loading1" class="user-name" id="nameRank1">Loading...</h5>
+                    <p data-i18n="gold" class="user-badge">Gold</p>
+                    <div class="user-score lb-user-score-lg" id="xpRank1">0 XP</div>
+                    <div class="lb-streak-text" id="streakRank1">🔥 0 Day Streak
+                    </div>
+                </div>
+
+                <div class="podium-card rank-3" id="podium3">
+                    <img src="" class="podium-avatar" id="imgRank3">
+                    <h5 data-i18n="loading1" class="user-name" id="nameRank3">Loading...</h5>
+                    <p data-i18n="bronze" class="user-badge">Bronze</p>
+                    <div class="user-score" id="xpRank3">0 XP</div>
+                </div>
+            </div>
+
+            <div class="rank-list" id="rankListContainer">
+            </div>
+        </div>
+    </div>
+
+    <div class="user-rank-footer">
+        <div class="lb-footer-rank">
+            <div class="lb-footer-rank-number" id="myRank">#0</div>
+            <img src="" id="myAvatar" class="lb-footer-avatar">
+            <div>
+                <h6 class="lb-footer-name" id="myName">Siz</h6>
+                <span data-i18n="daystreak" class="lb-footer-streak" id="myStreak">0 Day Streak</span>
+            </div>
+        </div>
+        <div class="lb-footer-xp" id="myXP">
+            0 XP
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        const token = localStorage.getItem('jwtToken');
+        const baseUrl = 'https://localhost:7196/api'; // DİQQƏT: Öz portunla əvəz et
+        const urlOrigin = new URL(baseUrl).origin;
+
+        async function fetchLeaderboard() {
+            if (!token) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            try {
+                const response = await axios.get(`${baseUrl}/leaderboard`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = response.data;
+                const topUsers = data.topUsers;
+                const currentUser = data.currentUser;
+
+                // 1. Podiumu Dolduraq
+                if (topUsers.length > 0) populatePodium(topUsers[0], 1);
+                if (topUsers.length > 1) populatePodium(topUsers[1], 2);
+                if (topUsers.length > 2) populatePodium(topUsers[2], 3);
+
+                // 2. Qalan istifadəçiləri (4, 5-ci yerlər) Siyahıya əlavə edək
+                const listContainer = document.getElementById('rankListContainer');
+                listContainer.innerHTML = '';
+
+                for (let i = 3; i < topUsers.length; i++) {
+                    const user = topUsers[i];
+                    const avatarUrl = user.profileImageUrl.startsWith('http') ? user.profileImageUrl : urlOrigin + user.profileImageUrl;
+
+                    const itemHtml = `
+                        <div class="rank-item">
+                            <div class="r-number">${user.rank}</div>
+                            <img src="${avatarUrl}" class="r-avatar"> 
+                            <div class="r-info">
+                                <h6 style="margin: 0; color: #fff;">${user.fullName}</h6>
+                                <span style="font-size: 12px; color: #888;">${user.location || 'Bilinmir'}</span>
+                            </div>
+                            <div class="r-score">${user.totalXP} XP</div>
+                        </div>
+                    `;
+                    listContainer.innerHTML += itemHtml;
+                }
+
+                // 3. Sənin Mövqeyini (Footer) Dolduraq
+                if (currentUser) {
+                    document.getElementById('myRank').innerText = `#${currentUser.rank}`;
+                    document.getElementById('myName').innerText = `Siz (${currentUser.fullName})`;
+                    document.getElementById('myStreak').innerText = `🔥 ${currentUser.streakDays} Gün Streak`;
+                    document.getElementById('myXP').innerText = `${currentUser.totalXP} XP`;
+
+                    const myAvatarUrl = currentUser.profileImageUrl.startsWith('http') ? currentUser.profileImageUrl : urlOrigin + currentUser.profileImageUrl;
+                    document.getElementById('myAvatar').src = myAvatarUrl;
+                }
+
+            } catch (error) {
+                console.error("Leaderboard yüklənərkən xəta:", error);
+            }
+        }
+
+        function populatePodium(user, rank) {
+            document.getElementById(`podium${rank}`).style.display = 'block';
+            document.getElementById(`nameRank${rank}`).innerText = user.fullName;
+            document.getElementById(`xpRank${rank}`).innerText = `${user.totalXP} XP`;
+
+            const avatarUrl = user.profileImageUrl.startsWith('http') ? user.profileImageUrl : urlOrigin + user.profileImageUrl;
+            document.getElementById(`imgRank${rank}`).src = avatarUrl;
+
+            if (rank === 1) {
+                document.getElementById('streakRank1').innerText = `🔥 ${user.streakDays} Day Streak`;
+            }
+        }
+    </script>
+    <script>
+        // 1. TƏRCÜMƏ LÜĞƏTİ VƏ DİL FUNKSİYASI
+        const translations = {
+            en: {
+                globalrankings: "Global Rankings",
+                xppoints: "XP Points",
+                loading1: "Loading...",
+                gold: "Gold",
+                silver: "Silver",
+                bronze: "Bronze",
+                daystreak: "0 Day Streak"
+            },
+            az: {
+                globalrankings: "Qlobal Reytinq",
+                xppoints: "XP Xalları",
+                loading1: "Yüklənir...",
+                gold: "Qızıl",
+                silver: "Gümüş",
+                bronze: "Bronz",
+                daystreak: "0 Gün Streak"
+            }
+        };
+
+        function applyLanguage(lang) {
+            if (!translations[lang]) lang = "en";
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerText = translations[lang][key];
+                }
+            });
+        }
+
+        // 2. SƏHİFƏ YÜKLƏNƏNDƏ DİLİ VƏ GİZLİLİK AYARLARINI API-dən YOXLA
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Dil tənzimləməsi
+            const savedLang = localStorage.getItem('appLang') || 'en';
+            applyLanguage(savedLang);
+
+            if (!token) return; // auth.js yönləndirəcək
+
+            try {
+                // DƏYİŞİKLİK: localStorage əvəzinə, API-dən ayarları çəkirik!
+                const settingsResponse = await axios.get(`${baseUrl}/settings/get-settings`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                // Məlumat bazasındakı əsl gizlilik statusu:
+                const isPublic = settingsResponse.data.publicProfile;
+
+                if (isPublic === false) {
+                    // Əgər profil gizlidirsə, səhifənin məzmununu xəbərdarlıqla əvəz edirik
+                    const mainContainer = document.querySelector('.main-content .container-fluid');
+                    const footer = document.querySelector('.user-rank-footer');
+
+                    if (mainContainer) {
+                        mainContainer.innerHTML = `
+                            <div style="text-align: center; padding: 100px 20px;">
+                                <i class="fa fa-eye-slash" style="font-size: 70px; color: #f36100; margin-bottom: 25px;"></i>
+                                <h3 style="color: #fff; font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px;">Profile is Private</h3>
+                                <p style="color: #888; margin-bottom: 35px; font-size: 16px; line-height: 1.6;">
+                                    You have set your profile to private in your settings. <br> 
+                                    Enable "Public Profile" to join the Global Rankings and compete with others.
+                                </p>
+                                <a href="./settings.html" style="background-color: #f36100; color: #fff; padding: 15px 35px; border-radius: 3px; text-decoration: none; font-weight: 700; text-transform: uppercase; font-family: 'Oswald', sans-serif; letter-spacing: 1px; transition: 0.3s;">
+                                    <i class="fa fa-cog" style="margin-right: 8px;"></i> Go to Settings
+                                </a>
+                            </div>
+                        `;
+                    }
+                    if (footer) {
+                        footer.style.display = 'none';
+                    }
+                } else {
+                    // Əgər profil açıqdırsa reytinqi API-dən çək
+                    fetchLeaderboard();
+                }
+            } catch (error) {
+                console.error("Ayarlar çəkilərkən xəta oldu, standart yüklənməyə keçilir:", error);
+                fetchLeaderboard(); // Fallback kimi yoxlayırıq
+            }
+        });
+    </script>
+    <script src="assets/js/auth.js"></script>
+<script src="assets/js/toast.js"></script>
+</body>
+
+</html>

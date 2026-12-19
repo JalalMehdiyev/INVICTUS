@@ -1,0 +1,884 @@
+/* =============================================
+   DASHBOARD PAGE-SPECIFIC STYLES
+   ============================================= */
+
+/* --- DASHBOARD PAGE --- */
+
+/* Stat Cards (Widgets) */
+.stat-card {
+    background-color: #151515;
+    padding: 25px;
+    border-radius: 2px;
+    margin-bottom: 30px;
+    border-left: 4px solid #333;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.stat-card.orange {
+    border-color: #f36100;
+}
+
+.stat-card.blue {
+    border-color: #007bff;
+}
+
+.stat-card.green {
+    border-color: #28a745;
+}
+
+.stat-title {
+    color: #888;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+}
+
+.dashboard-section-title {
+    font-family: 'Oswald', sans-serif;
+    margin-bottom: 20px;
+    border-left: 4px solid #f36100;
+    padding-left: 15px;
+    text-transform: uppercase;
+}
+
+/* Workout Plan Card */
+.workout-row {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.workout-row:last-child {
+    border-bottom: none;
+}
+
+/* --- AI COACH PAGE --- */
+
+.coach-card {
+    background-color: #151515;
+    padding: 40px;
+    border-radius: 4px;
+    border-top: 4px solid #f36100;
+}
+
+.form-section-title {
+    font-family: 'Oswald', sans-serif;
+    color: #fff;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.coach-card .input-group-custom label {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 8px;
+    display: block;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.coach-card .input-group-custom input,
+.coach-card .input-group-custom select,
+.coach-card .input-group-custom textarea {
+    width: 100%;
+    background-color: #222;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 15px;
+    font-size: 15px;
+    border-radius: 2px;
+    transition: 0.3s;
+    margin-bottom: 25px;
+}
+
+.coach-card .input-group-custom textarea {
+    resize: none;
+    height: 120px;
+}
+
+.coach-card .input-group-custom input:focus,
+.coach-card .input-group-custom select:focus,
+.coach-card .input-group-custom textarea:focus {
+    border-color: #f36100;
+    outline: none;
+    background-color: #2a2a2a;
+}
+
+/* Generate Button */
+.generate-btn {
+    background-color: #f36100;
+    color: #fff;
+    width: 100%;
+    padding: 18px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.generate-btn:hover {
+    background-color: #d85600;
+    transform: scale(1.01);
+}
+
+.generate-btn i {
+    margin-right: 10px;
+}
+
+/* Save Button */
+.savePlanBtn {
+    background-color: #f36100;
+    color: #fff;
+    width: 100%;
+    padding: 18px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.savePlanBtn:hover {
+    background-color: #d85600;
+    transform: scale(1.01);
+}
+
+.savePlanBtn i {
+    margin-right: 10px;
+}
+
+/* AI Response Box */
+.ai-response-box {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: #1a1a1a;
+    border-left: 4px solid #f36100;
+    border-radius: 4px;
+}
+
+.ai-response-title {
+    color: #f36100;
+    font-family: 'Oswald', sans-serif;
+    margin-bottom: 15px;
+}
+
+.ai-response-content {
+    color: #ddd;
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* Download PDF Button */
+.download-pdf-btn {
+    margin-top: 10px;
+    background-color: #222;
+    color: #fff;
+    width: 100%;
+    padding: 18px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: 1px solid #f36100;
+    cursor: pointer;
+}
+
+/* --- HABIT PAGE --- */
+
+.habit-section-title {
+    font-family: 'Oswald', sans-serif;
+    margin-bottom: 20px;
+    border-left: 4px solid #f36100;
+    padding-left: 15px;
+    text-transform: uppercase;
+}
+
+.add-habit-card {
+    background-color: #151515;
+    padding: 30px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+    border-left: 4px solid #f36100;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.custom-input {
+    background: #222;
+    border: 1px solid #333;
+    color: #fff;
+    height: 50px;
+    padding: 0 20px;
+    width: 100%;
+    border-radius: 4px;
+    font-family: 'Muli', sans-serif;
+}
+
+.custom-input:focus {
+    outline: none;
+    border-color: #f36100;
+}
+
+.btn-add {
+    background: #f36100;
+    color: #fff;
+    border: none;
+    height: 50px;
+    padding: 0 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+    font-family: 'Oswald', sans-serif;
+}
+
+.btn-add:hover {
+    background: #d15400;
+    transform: translateY(-2px);
+}
+
+/* Habit Workout Row (with extra styles) */
+.habit-workout-row {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+.habit-workout-row:hover {
+    background-color: #222;
+    transform: translateX(5px);
+}
+
+/* --- MY PLAN PAGE --- */
+
+/* Day Tabs */
+.day-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.day-tab {
+    background-color: #151515;
+    color: #888;
+    padding: 10px 25px;
+    border-radius: 30px;
+    border: 1px solid #333;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.3s;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+}
+
+.day-tab.active {
+    background-color: #f36100;
+    color: #fff;
+    border-color: #f36100;
+}
+
+.day-tab:hover {
+    color: #fff;
+    border-color: #f36100;
+}
+
+/* Exercise Card */
+.plan-card {
+    background-color: #151515;
+    padding: 0;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    border-left: 4px solid #333;
+    transition: 0.3s;
+}
+
+.plan-card:hover {
+    background-color: #1a1a1a;
+    border-left-color: #f36100;
+}
+
+.ex-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.ex-info {
+    padding: 15px 20px;
+    flex-grow: 1;
+}
+
+.ex-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.ex-meta {
+    font-size: 14px;
+    color: #a9a9a9;
+}
+
+.ex-meta span {
+    margin-right: 15px;
+    color: #f36100;
+    font-weight: bold;
+}
+
+.ex-check {
+    padding-right: 25px;
+}
+
+/* Custom Checkbox */
+.custom-checkbox {
+    width: 25px;
+    height: 25px;
+    accent-color: #f36100;
+    cursor: pointer;
+}
+
+/* --- PROFILE PAGE --- */
+
+.profile-card {
+    background-color: #151515;
+    padding: 30px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+    border: 1px solid #222;
+}
+
+.avatar-box {
+    text-align: center;
+}
+
+.avatar-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #f36100;
+    padding: 5px;
+    margin-bottom: 20px;
+}
+
+.rank-badge {
+    background-color: #f36100;
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-header {
+    font-family: 'Oswald', sans-serif;
+    color: #fff;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+
+.profile-card .input-group-custom label {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.profile-card .input-group-custom input {
+    width: 100%;
+    background-color: #222;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 12px 15px;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+.profile-card .input-group-custom input:focus {
+    border-color: #f36100;
+    outline: none;
+}
+
+.save-btn {
+    background-color: #f36100;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.save-btn:hover {
+    background-color: #d85600;
+}
+
+.upload-btn {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    font-size: 12px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* --- LEADERBOARD PAGE --- */
+
+.leaderboard-main-content {
+    margin-left: 260px;
+    padding: 40px;
+    padding-bottom: 100px;
+}
+
+.lb-switch {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+    background: #151515;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 5px;
+    border-radius: 30px;
+    border: 1px solid #333;
+}
+
+.lb-switch button {
+    background: transparent;
+    border: none;
+    color: #888;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lb-switch button.active {
+    background-color: #f36100;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(243, 97, 0, 0.4);
+}
+
+.podium-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-bottom: 50px;
+    gap: 20px;
+}
+
+.podium-card {
+    background-color: #151515;
+    border-radius: 10px;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    width: 180px;
+    transition: transform 0.3s;
+    display: none;
+}
+
+.podium-card:hover {
+    transform: translateY(-10px);
+}
+
+.rank-1 {
+    border: 2px solid #FFD700;
+    height: 320px;
+    z-index: 2;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+.rank-2 {
+    border: 2px solid #C0C0C0;
+    height: 260px;
+    order: -1;
+}
+
+.rank-3 {
+    border: 2px solid #CD7F32;
+    height: 240px;
+}
+
+.podium-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #333;
+}
+
+.rank-1 .podium-avatar {
+    width: 100px;
+    height: 100px;
+    border-color: #FFD700;
+}
+
+.crown-icon {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    color: #FFD700;
+}
+
+.user-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.user-score {
+    color: #f36100;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.user-badge {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.rank-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.rank-item {
+    display: flex;
+    align-items: center;
+    background-color: #111;
+    padding: 15px 25px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #222;
+    transition: 0.2s;
+}
+
+.rank-item:hover {
+    background-color: #1a1a1a;
+    border-color: #f36100;
+}
+
+.r-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    width: 40px;
+    color: #555;
+}
+
+.r-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.r-info {
+    flex-grow: 1;
+}
+
+.r-score {
+    font-family: 'Oswald', sans-serif;
+    color: #f36100;
+    font-size: 18px;
+}
+
+.user-rank-footer {
+    position: fixed;
+    bottom: 0;
+    left: 260px;
+    right: 0;
+    background-color: #1a1a1a;
+    padding: 15px 40px;
+    border-top: 2px solid #f36100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 999;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* --- SETTINGS PAGE --- */
+
+.settings-card {
+    background-color: #151515;
+    padding: 30px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+    border: 1px solid #222;
+}
+
+.settings-header {
+    font-family: 'Oswald', sans-serif;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+}
+
+.settings-header i {
+    margin-right: 10px;
+    color: #f36100;
+}
+
+/* Toggle Switch Design (iOS Style) */
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #222;
+}
+
+.setting-row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.setting-info h6 {
+    color: #fff;
+    margin: 0 0 5px 0;
+    font-size: 16px;
+}
+
+.setting-info p {
+    color: #888;
+    margin: 0;
+    font-size: 13px;
+}
+
+/* The Switch Box */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #333;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: #f36100;
+}
+
+input:focus+.slider {
+    box-shadow: 0 0 1px #f36100;
+}
+
+input:checked+.slider:before {
+    transform: translateX(24px);
+}
+
+/* Danger Zone */
+.danger-zone {
+    border: 1px solid #550000;
+    background: linear-gradient(145deg, #1a0000, #000);
+}
+
+.danger-btn {
+    background-color: #8b0000;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.danger-btn:hover {
+    background-color: #ff0000;
+}
+
+/* Select Box Custom */
+.custom-select {
+    background-color: #222;
+    color: #fff;
+    border: 1px solid #333;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* --- STATISTICS PAGE --- */
+
+.statistics-stat-card {
+    background-color: #151515;
+    padding: 25px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+    border: 1px solid #222;
+    height: 100%;
+}
+
+.stat-header {
+    font-family: 'Oswald', sans-serif;
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 18px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.statistics-page .input-group-custom label {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 5px;
+    display: block;
+    text-transform: uppercase;
+}
+
+.statistics-page .input-group-custom input {
+    width: 100%;
+    background-color: #222;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 10px;
+    border-radius: 2px;
+    margin-bottom: 15px;
+}
+
+.add-weight-btn {
+    background-color: #f36100;
+    color: #fff;
+    width: 100%;
+    border: none;
+    padding: 10px;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-weight-btn:hover {
+    background-color: #d85600;
+}
+
+/* Chart Canvas Size */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Checkbox Filters Style */
+.chart-filters {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.filter-item {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.filter-item input {
+    margin-right: 8px;
+    accent-color: #f36100;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}

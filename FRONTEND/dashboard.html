@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Invictus AI Gym Template">
+    <meta name="keywords" content="Gym, unica, creative, html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>INVICTUS | Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard-common.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/dashboard-pages.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <a href="./index.html" class="sidebar-logo-link">
+            <div class="sidebar-logo-bar"></div>
+            <span class="sidebar-logo-text">INVICTUS</span>
+        </a>
+
+        <ul class="sidebar-menu">
+            <li><a href="./dashboard.html" class="active"><i class="fa fa-th-large"></i> Dashboard</a></li>
+            <li><a href="./my-plan.html"><i class="fa fa-calendar"></i> My Plan</a></li>
+            <li><a href="./habit.html"><i class="fa fa-calendar"></i> My Habits</a></li>
+            <li><a href="./statistics.html"><i class="fa fa-bar-chart"></i> Statistics</a></li>
+            <li><a href="./ai-coach.html"><i class="fa fa-bolt"></i> AI Coach</a></li>
+            <li><a href="./profile.html"><i class="fa fa-user"></i> Profile</a></li>
+            <li><a href="./leaderboard.html"><i class="fa fa-trophy"></i> Leaderboard</a></li>
+            <li><a href="./settings.html"><i class="fa fa-cog"></i> Settings</a></li>
+            <li><a href="./index.html" class="logout-btn"><i class="fa fa-sign-out"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <div>
+                <h4 data-i18n="welcomeBack" class="font-oswald">Welcome back, <span
+                        id="welcome-name">İstifadəçi</span>
+                    👋</h4>
+                <p data-i18n="welcomeMessage" class="color-gray-888">Let's crush your goals today.</p>
+            </div>
+            <div class="user-info">
+                <div class="text-right-mr15">
+                    <span class="display-block-bold" id="profile-name">İstifadəçi Adı</span>
+                    <span class="pro-member-label">PRO MEMBER</span>
+                </div>
+                <div class="user-avatar" id="profile-initials">US</div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="stat-card orange">
+                    <div class="stat-title" data-i18n="workoutsThisMonth">Workouts This Month</div>
+                    <div class="stat-value" id="stat-month-workouts">0</div>
+                    <div data-i18n="keepPushing" class="stat-card-subtitle">
+                        Keep pushing! 💪
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card blue">
+                    <div class="stat-title" data-i18n="lastWorkout">Last Workout</div>
+                    <div class="stat-value stat-value-sm" id="stat-last-workout">-</div>
+                    <div data-i18n="timeToSweat" class="stat-card-subtitle">
+                        Time to sweat? 💦
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card green">
+                    <div class="stat-title" data-i18n="activeHabits">Active Habits</div>
+                    <div class="stat-value" id="stat-habits-count">0</div>
+                    <div data-i18n="dailyRoutine" class="stat-card-subtitle">
+                        Your daily routine 🔥
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-lg-12">
+                <h4 class="dashboard-section-title" data-i18n="myHabits">My Habits (Plan)</h4>
+                <div class="stat-card stat-card-no-padding" id="habits-container">
+                    <p class="stat-card-loading" data-i18n="loading">Loading...</p>
+                </div>
+            </div>
+
+            <div class="col-lg-12">
+                <h4 class="dashboard-section-title" data-i18n="dailyMotivation">Daily Motivation 🚀</h4>
+                <div class="stat-card motivation-card-bg">
+                    <p id="motivation-text" class="motivation-text">"Loading..."</p>
+                    <div class="motivation-author">
+                        <span class="motivation-author-text">- Invictus</span>
+                    </div>
+                </div>
+
+                <div class="stat-card premium-card">
+                    <i class="fa fa-star premium-icon"></i>
+                    <h5 data-i18n="goPremium">Premium Features</h5>
+                    <p class="premium-desc" data-i18n="unlockAdvancedAnalytics">Advanced AI analytics
+                        and coaching.</p>
+                    <span class="coming-soon-badge" data-i18n="comingSoon">COMING SOON</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script>
+        // 1. Token Yoxlanışı
+        const token = localStorage.getItem('jwtToken');
+        if (!token) {
+            window.location.href = "./login.html";
+        }
+
+        // 2. Axios Ayarları
+        axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+        const baseUrl = "https://localhost:7196/api";
+
+        function parseJwt(token) {
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(atob(base64).split('').map(function (c) {
+                    return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+                }).join(''));
+                return JSON.parse(jsonPayload);
+            } catch (e) {
+                console.error("Token deşifrə edilə bilmədi", e);
+                return null;
+            }
+        }
+
+        function updateUserInfo() {
+            if (!token) return;
+
+            const decodedToken = parseJwt(token);
+            if (decodedToken) {
+                const fullName = decodedToken['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name']
+                    || decodedToken.name
+                    || decodedToken.unique_name
+                    || "İdmançı";
+
+                const firstName = fullName.split(' ')[0];
+                const initials = fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+
+                document.getElementById('welcome-name').innerText = firstName;
+                document.getElementById('profile-name').innerText = fullName;
+                document.getElementById('profile-initials').innerText = initials;
+            }
+        }
+
+        // --- DASHBOARD STATLARINI GƏTİRƏN FUNKSİYA ---
+        async function loadDashboardStats() {
+            try {
+                const response = await axios.get(`${baseUrl}/statistics/dashboard-stats`);
+                const stats = response.data;
+
+                // 1. Bu ayki məşqlər
+                document.getElementById('stat-month-workouts').innerText = stats.workoutsThisMonth || 0;
+
+                // 2. Son məşq məntiqi (0 = Bu gün, 1 = Dünən, >1 = X gün əvvəl)
+                const lastWorkoutElement = document.getElementById('stat-last-workout');
+                const lang = localStorage.getItem('appLang') || 'en'; // Dili yoxlayırıq
+
+                if (stats.daysSinceLastWorkout === null) {
+                    lastWorkoutElement.innerText = lang === 'az' ? "Yoxdur" : "None";
+                } else if (stats.daysSinceLastWorkout === 0) {
+                    lastWorkoutElement.innerText = lang === 'az' ? "Bu gün" : "Today";
+                    lastWorkoutElement.style.color = "#28a745"; // Yaşıl rəng (motivasiya)
+                } else if (stats.daysSinceLastWorkout === 1) {
+                    lastWorkoutElement.innerText = lang === 'az' ? "Dünən" : "Yesterday";
+                } else {
+                    lastWorkoutElement.innerText = lang === 'az'
+                        ? `${stats.daysSinceLastWorkout} gün əvvəl`
+                        : `${stats.daysSinceLastWorkout} days ago`;
+
+                    // Əgər 3 gündən çox keçibsə, qırmızı edək ki, idmana qayıtsın :)
+                    if (stats.daysSinceLastWorkout >= 3) {
+                        lastWorkoutElement.style.color = "#ff4d4d";
+                    }
+                }
+
+            } catch (error) {
+                console.error("Dashboard statları yüklənə bilmədi:", error);
+                document.getElementById('stat-month-workouts').innerText = 0;
+                document.getElementById('stat-last-workout').innerText = "-";
+            }
+        }
+
+        // --- VƏRDİŞLƏRİ EKRANA ÇIXARAN FUNKSİYA ---
+        function renderHabits(habits) {
+            const container = document.getElementById('habits-container');
+
+            if (!habits || habits.length === 0) {
+                container.innerHTML = `
+                <div style="padding: 20px; text-align: center;">
+                    <p style="color: #888;">Hələ ki, heç bir vərdiş əlavə etməmisən.</p>
+                    <a href="./habit.html" class="btn btn-sm" style="background: #f36100; color: #fff;">Vərdiş Yarat</a>
+                </div>`;
+                return;
+            }
+
+            let htmlContent = '';
+            habits.forEach(habit => {
+                const habitName = habit.Name || habit.name || "Adsız Vərdiş";
+                const habitId = habit.Id || habit.id;
+
+                // Şəkil əvəzinə narıncı bir işarə (icon) qoyduq
+                htmlContent += `
+            <div class="workout-row">
+                <div style="display: flex; align-items: center;">
+                    <div style="width: 40px; height: 40px; background-color: #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; color: #f36100;">
+                        <i class="fa fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h6 style="color: #fff; margin: 0;">${habitName}</h6>
+                        <span style="font-size: 13px; color: #888;">Gündəlik Hədəf</span>
+                    </div>
+                </div>
+                <a href="./habit.html" style="font-size: 12px; color: #f36100; text-decoration: none;">
+    <i class="fa fa-arrow-right"></i>
+</a>
+            </div>
+            `;
+            });
+            container.innerHTML = htmlContent;
+        }
+
+        async function getMyHabits() {
+            try {
+                const response = await axios.get(`${baseUrl}/habits`);
+                const habits = response.data;
+
+                const activeHabits = habits ? habits.filter(h => h.isActive || h.IsActive) : [];
+
+                document.getElementById('stat-habits-count').innerText = activeHabits.length;
+                renderHabits(activeHabits);
+            } catch (error) {
+                console.error("Xəta:", error);
+                document.getElementById('habits-container').innerHTML =
+                    `<p style="color: red; padding: 20px;">Məlumatı yükləmək mümkün olmadı.</p>`;
+            }
+        }
+
+        async function deleteHabit(id) {
+            if (confirm("Bu vərdişi silmək istədiyinizə əminsiniz?")) {
+                try {
+                    await axios.delete(`${baseUrl}/habits/${id}`);
+                    getMyHabits();
+                } catch (error) {
+                    showToast("Silmək mümkün olmadı", "error");
+                }
+            }
+        }
+
+        function setDailyMotivation() {
+            const quotes = [
+                "Bəhanələr kalori yandırmır. İşə başla! 💪",
+                "Dünənki sənə qalib gəl! 🚀",
+                "Nəticəni görmək üçün əvvəlcə tər tökməlisən. 💦",
+                "Hədəfə çatmaq üçün sadəcə kiçik və davamlı addımlar kifayətdir. 🏃‍♂️",
+                "Motivasiya səni başladar, vərdiş isə davam etdirər. 🧠",
+                "Ağrı müvəqqətidir, qürur isə əbədi! 🏆"
+            ];
+
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('motivation-text').innerText = `"${randomQuote}"`;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            updateUserInfo();
+            loadDashboardStats();
+            getMyHabits();
+            setDailyMotivation();
+        });
+
+    </script>
+    <script>
+        const translations = {
+            en: {
+                welcomeBack: "Welcome back,",
+                welcomeMessage: "Let's crush your goals today.",
+                workoutsCompleted: "Workouts Completed",
+                updatedJustNow: "updated just now",
+                totalVolumeLifted: "Total Volume Lifted",
+                kgTotal: "kg total",
+                currentStreak: "Current Streak",
+                keepItGoing: "Keep it going! 🔥",
+                myHabits: "My Habits (Plan)",
+                loading: "Loading...",
+                aiInsight: "AI Insight 🧠",
+                goPremium: "Go Premium",
+                unlockAdvancedAnalytics: "Unlock advanced AI analytics.",
+                upgradeNow: "UPGRADE NOW",
+                caloriesBurned: "Calories Burned",
+                kcalTotal: "kcal total",
+                activeHabits: "Active Habits",
+                dailyMotivation: "Daily Motivation 🚀",
+                comingSoon: "COMING SOON",
+                workoutsThisMonth: "Workouts This Month",
+                lastWorkout: "Last Workout",
+                keepPushing: "Keep pushing! 💪",
+                timeToSweat: "Time to sweat? 💦",
+                dailyRoutine: "Your daily routine 🔥"
+            },
+            az: {
+                welcomeBack: "Xoş gəldin,",
+                welcomeMessage: "Gəl bu gün öz hədəflərinə çataq.",
+                workoutsCompleted: "Tamamlanmış Məşqlər",
+                updatedJustNow: "indicə yeniləndi",
+                totalVolumeLifted: "Qaldırılan Ümumi Çəki",
+                kgTotal: "kq ümumi",
+                currentStreak: "Mövcud Seriya",
+                keepItGoing: "Belə davam et! 🔥",
+                myHabits: "Vərdişlərim (Plan)",
+                loading: "Yüklənir...",
+                aiInsight: "AI Məsləhəti 🧠",
+                goPremium: "Premium-a Keç",
+                unlockAdvancedAnalytics: "Ətraflı AI analizlərini aktivləşdir.",
+                upgradeNow: "İNDİ YÜKSƏLT",
+                caloriesBurned: "Yandırılan Kalori",
+                kcalTotal: "kkal ümumi",
+                activeHabits: "Aktiv Vərdişlər",
+                dailyMotivation: "Günün Motivasiyası 🚀",
+                comingSoon: "TEZLİKLƏ GƏLİR",
+                workoutsThisMonth: "Bu Ayki Məşqlər",
+                lastWorkout: "Son Məşq",
+                keepPushing: "Belə davam et! 💪",
+                timeToSweat: "Tərləmək vaxtıdır? 💦",
+                dailyRoutine: "Gündəlik rutinin 🔥"
+            }
+        };
+
+        function applyLanguage(lang) {
+            if (!translations[lang]) lang = "en";
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerText = translations[lang][key];
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('appLang') || 'en';
+            applyLanguage(savedLang);
+        });
+    </script>
+    <script src="assets/js/auth.js"></script>
+<script src="assets/js/toast.js"></script>
+</body>
+
+</html>

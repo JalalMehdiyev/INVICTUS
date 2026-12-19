@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVICTUS | AI Coach</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard-common.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/dashboard-pages.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <a href="./index.html" class="sidebar-logo-link">
+            <div class="sidebar-logo-bar"></div>
+            <span class="sidebar-logo-text">INVICTUS</span>
+        </a>
+        <ul class="sidebar-menu">
+            <li><a href="./dashboard.html"><i class="fa fa-th-large"></i> Dashboard</a></li>
+            <li><a href="./my-plan.html"><i class="fa fa-calendar"></i> My Plan</a></li>
+            <li><a href="./habit.html"><i class="fa fa-calendar"></i> My Habits</a></li>
+            <li><a href="./statistics.html"><i class="fa fa-bar-chart"></i> Statistics</a></li>
+            <li><a href="./ai-coach.html" class="active"><i class="fa fa-bolt"></i> AI Coach</a></li>
+            <li><a href="./profile.html"><i class="fa fa-user"></i> Profile</a></li>
+            <li><a href="./leaderboard.html"><i class="fa fa-trophy"></i> Leaderboard</a></li>
+            <li><a href="./settings.html"><i class="fa fa-cog"></i> Settings</a></li>
+            <li><a href="./index.html" class="logout-btn"><i class="fa fa-sign-out"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+
+        <div class="container-fluid">
+            <div class="ai-page-header-margin">
+                <h2 data-i18n="designblueprint" class="font-oswald">Design Your Blueprint</h2>
+                <p class="ai-page-subtitle" data-i18n="tellusstats">Tell us your stats. We'll engineer the perfect plan.</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-10 offset-lg-1">
+                    <div class="coach-card">
+                        <form id="ai-form" onsubmit="generatePlan(event)">
+
+                            <h5 data-i18n="bodymetrics" class="form-section-title"><i class="fa fa-user-circle-o"
+                                    class="form-section-icon"></i>
+                                Body Metrics</h5>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="age">Age</label>
+                                        <input type="number" id="ai-age" placeholder="25" min="14" max="90" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="gender">Gender</label>
+                                        <select id="ai-gender">
+                                            <option value="Male" data-i18n="male">Male</option>
+                                            <option value="Female" data-i18n="female">Female</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="height">Height (cm)</label>
+                                        <input type="number" id="ai-height" placeholder="180" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="weight">Weight (kg)</label>
+                                        <input type="number" id="ai-weight" placeholder="85" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h5 data-i18n="trainingspecs" class="form-section-title mt-4"><i class="fa fa-tachometer"
+                                    class="form-section-icon"></i>
+                                Training Specs</h5>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="experiencelevel">Experience Level</label>
+                                        <select id="ai-exp">
+                                            <option value="Beginner" data-i18n="beginner">Rookie (0-1 Year)</option>
+                                            <option value="Intermediate" data-i18n="intermediate">Challenger (1-3 Years)
+                                            </option>
+                                            <option value="Advanced" data-i18n="advanced">Elite (3+ Years)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="frequency">Frequency (Days/Week)</label>
+                                        <select id="ai-freq">
+                                            <option value="2" data-i18n="twodays">2 Days</option>
+                                            <option value="3" data-i18n="threedays">3 Days</option>
+                                            <option value="4" data-i18n="fourdays">4 Days</option>
+                                            <option value="5" data-i18n="fivedays">5 Days</option>
+                                            <option value="6" data-i18n="sixdays">6 Days</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="equipmentaccess">Equipment Access</label>
+                                        <select id="ai-equip">
+                                            <option value="Full Gym" data-i18n="fullgym">Full Gym</option>
+                                            <option value="Dumbbells Only" data-i18n="dumbbellsonly">Dumbbells Only
+                                                (Home)</option>
+                                            <option value="Bodyweight Only" data-i18n="bodyweightonly">Bodyweight Only
+                                                (Street)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h5 data-i18n="goal" class="form-section-title mt-4"><i class="fa fa-bullseye"
+                                    class="form-section-icon"></i> The
+                                Goal</h5>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="input-group-custom">
+                                        <label data-i18n="describegoal">Describe your target in detail</label>
+                                        <textarea id="ai-goal" required
+                                            placeholder="Example: I want to build muscle mass, specifically focusing on my upper chest and shoulders...(Recommended to specify the workout program language.)"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button data-i18n="generate" type="submit" id="generate-btn" class="generate-btn">
+                                <i class="fa fa-cogs"></i> GENERATE PLAN
+                            </button>
+
+                            <div id="ai-response-box" class="ai-response-box" style="display: none;">
+                                <h5 data-i18n="airesponse" class="ai-response-title"><i
+                                        class="fa fa-bolt"></i> Your AI Blueprint:</h5>
+                                <div id="ai-response-text" class="ai-response-content">
+                                </div>
+                            </div>
+                            <button data-i18n="saveplan" type="button" class="savePlanBtn" id="savePlanBtn"
+                                style="display: none; margin-top: 15px;" onclick="saveMyPlan()">Save Plan</button>
+                            <button data-i18n="downloadpdf" type="button" id="downloadPdfBtn" class="download-pdf-btn" style="display: none;"
+                                onclick="downloadPlanAsPdf()">
+                                <i class="fa fa-download"></i> DOWNLOAD AS PDF
+                            </button>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        const token = localStorage.getItem('jwtToken');
+        if (!token) window.location.href = "./login.html";
+        axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+        const baseUrl = "https://localhost:7196/api";
+
+        async function generatePlan(event) {
+            event.preventDefault(); // Səhifənin yenilənməsinin qarşısını alır
+
+            const btn = document.getElementById('generate-btn');
+            const responseBox = document.getElementById('ai-response-box');
+            const responseText = document.getElementById('ai-response-text');
+
+            // 1. Məlumatları toplayırıq
+            const data = {
+                age: document.getElementById('ai-age').value,
+                gender: document.getElementById('ai-gender').value,
+                height: document.getElementById('ai-height').value,
+                weight: document.getElementById('ai-weight').value,
+                experience: document.getElementById('ai-exp').value,
+                frequency: document.getElementById('ai-freq').value,
+                equipment: document.getElementById('ai-equip').value,
+                goal: document.getElementById('ai-goal').value
+            };
+
+            // 2. AI üçün xüsusi prompt (sual) hazırlayırıq
+            const prompt = `I am a ${data.age}-year-old ${data.gender}, height: ${data.height}cm, weight: ${data.weight}kg. 
+            My experience level is ${data.experience}. I can train ${data.frequency} days a week and I have access to: ${data.equipment}. 
+            My specific goal: ${data.goal}. 
+            Please act as a professional fitness coach and create a structured workout plan for me. Keep it motivating, clear, and actionable.`;
+
+            // Düyməni yüklənir vəziyyətinə salırıq
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> GENERATING...';
+            btn.disabled = true;
+            responseBox.style.display = "none";
+
+            try {
+                // 3. C# API-mıza müraciət edirik (Bunu növbəti addımda quracağıq)
+                const res = await axios.post(`${baseUrl}/ai/ask`, { prompt: prompt });
+
+                // 4. Cavabı ekrana yazdırırıq
+                // YENİ VƏ SƏLİQƏLİ HALI:
+                responseText.innerHTML = marked.parse(res.data.answer);
+                document.getElementById('savePlanBtn').style.display = 'block';
+                document.getElementById('downloadPdfBtn').style.display = 'block';
+                window.currentAiPlanText = res.data.answer;
+                responseBox.style.display = "block";
+
+            } catch (error) {
+                console.error("AI Error:", error);
+                showToast("AI ilə əlaqə qurularkən xəta baş verdi.", "error");
+            } finally {
+                // Düyməni əvvəlki halına qaytarırıq
+                btn.innerHTML = '<i class="fa fa-cogs"></i> GENERATE PLAN';
+                btn.disabled = false;
+            }
+        }
+        async function saveMyPlan() {
+            // Düyməni basanda deaktiv edək ki, istifadəçi 2 dəfə basmasın
+            const btn = document.getElementById('savePlanBtn');
+            btn.disabled = true;
+            btn.innerText = "Yadda saxlanılır...";
+
+            // Tokenin adını öz layihəndə necə yadda saxlayırsansa, elə yaz (məs: 'token', 'jwt', 'userToken')
+            const token = localStorage.getItem('jwtToken');
+
+            if (!token) {
+                showToast("Planı yadda saxlamaq üçün hesabınıza daxil olmalısınız!", "success");
+                btn.disabled = false;
+                btn.innerText = "Bu Planı Yadda Saxla";
+                return;
+            }
+
+            try {
+                const response = await axios.post('https://localhost:7196/api/ai/save-plan',
+                    {
+                        PlanText: window.currentAiPlanText
+                    },
+                    {
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                showToast("Təbriklər! " + response.data.message, "success");
+                btn.style.display = 'none'; // Uğurlu oldusa düyməni tamamilə gizlədək
+
+            } catch (error) {
+                console.error(error);
+                showToast("Xəta baş verdi. Zəhmət olmasa konsola baxın.", "error");
+                btn.disabled = false;
+                btn.innerText = "Bu Planı Yadda Saxla";
+            }
+        }
+        async function downloadPlanAsPdf() {
+            const { jsPDF } = window.jspdf;
+            const btn = document.getElementById('downloadPdfBtn');
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> HAZIRLANIR...';
+            btn.disabled = true;
+
+            // PDF üçün gizli bir div yaradırıq
+            const printDiv = document.createElement('div');
+            printDiv.style.cssText = `
+        position: fixed;
+        top: -9999px;
+        left: 0;
+        width: 794px;
+        background: #ffffff;
+        padding: 50px;
+        font-family: Arial, sans-serif;
+        color: #111;
+        box-sizing: border-box;
+    `;
+
+            printDiv.innerHTML = `
+        <div style="border-bottom: 3px solid #f36100; padding-bottom: 15px; margin-bottom: 25px;">
+            <h1 style="color: #f36100; font-size: 28px; margin: 0; text-transform: uppercase; letter-spacing: 2px;">INVICTUS</h1>
+            <p style="color: #555; margin: 5px 0 0 0; font-size: 14px;">AI Workout Plan</p>
+        </div>
+        <div style="font-size: 14px; line-height: 1.8; color: #222;">
+            ${marked.parse(window.currentAiPlanText || "")}
+        </div>
+        <div style="margin-top: 40px; border-top: 1px solid #ddd; padding-top: 15px; color: #aaa; font-size: 12px; text-align: center;">
+            Generated by INVICTUS AI Coach
+        </div>
+    `;
+
+            // Markdown stillərini düzəldirik
+            const style = document.createElement('style');
+            style.textContent = `
+        h1, h2, h3 { color: #f36100; margin-top: 20px; }
+        strong { color: #111; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 6px; }
+        p { margin-bottom: 10px; }
+    `;
+            printDiv.appendChild(style);
+            document.body.appendChild(printDiv);
+
+            try {
+                const canvas = await html2canvas(printDiv, {
+                    scale: 2,
+                    useCORS: true,
+                    logging: false
+                });
+
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const pageWidth = 210;
+                const pageHeight = 297;
+                const imgWidth = pageWidth;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+                let heightLeft = imgHeight;
+                let position = 0;
+
+                // İlk səhifə
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+
+                // Çox səhifəli dəstək
+                while (heightLeft > 0) {
+                    position -= pageHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+
+                pdf.save('invictus-workout-plan.pdf');
+            } finally {
+                document.body.removeChild(printDiv);
+                btn.innerHTML = '<i class="fa fa-download"></i> DOWNLOAD AS PDF';
+                btn.disabled = false;
+            }
+        }
+    </script>
+    <script>
+        // 1. TƏRCÜMƏ LÜĞƏTİ VƏ DİL FUNKSİYASI
+        const translations = {
+            en: {
+                designblueprint: "Design Your Blueprint",
+                tellusstats: "Tell us your stats. We'll engineer the perfect plan.",
+                bodymetrics: "Body Metrics",
+                age: "Age",
+                gender: "Gender",
+                height: "Height",
+                weight: "Weight",
+                experience: "Experience Level",
+                goal: "Goal",
+                describegoal: "Describe your goal in detail",
+                generate: "Generate Plan",
+                airesponse: "AI Response",
+                saveplan: "Save Plan",
+                downloadpdf: "Download as PDF"
+
+            },
+            az: {
+                designblueprint: "Öz Planını Yarat",
+                tellusstats: "Göstəricilərini qeyd et. Sənin üçün ən ideal planı hazırlayaq.",
+                bodymetrics: "Bədən Ölçüləri",
+                age: "Yaş",
+                gender: "Cinsiyyət",
+                height: "Boy",
+                weight: "Çəki",
+                experience: "Təcrübə Səviyyəsi",
+                goal: "Hədəf",
+                describegoal: "Hədəfini ətraflı təsvir et",
+                generate: "Planı Yarat",
+                airesponse: "AI Cavabı",
+                saveplan: "Planı Yadda Saxla",
+                downloadpdf: "PDF olaraq yüklə"
+            }
+        };
+
+        function applyLanguage(lang) {
+            if (!translations[lang]) lang = "en";
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerText = translations[lang][key];
+                }
+            });
+        }
+
+        // 2. SƏHİFƏ YÜKLƏNƏNDƏ YADDAŞDAN DİLİ OXU VƏ TƏTBİQ ET
+        // 2. SƏHİFƏ YÜKLƏNƏNDƏ YADDAŞDAN DİLİ OXU VƏ AI STATUSUNU YOXLA
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dil tənzimləməsi
+            const savedLang = localStorage.getItem('appLang') || 'en';
+            applyLanguage(savedLang);
+
+            // AI Analiz statusunu yoxlayırıq
+            const aiEnabled = localStorage.getItem('aiAnalysis');
+
+            // Əgər istifadəçi AI-nı bağlayıbsa ('false' edibsə)
+            if (aiEnabled === 'false') {
+                const coachCard = document.querySelector('.coach-card');
+
+                if (coachCard) {
+                    // Formu silib yerinə qəşəng bir xəbərdarlıq qoyuruq
+                    coachCard.innerHTML = `
+                        <div style="text-align: center; padding: 60px 20px;">
+                            <i class="fa fa-lock" style="font-size: 60px; color: #f36100; margin-bottom: 25px;"></i>
+                            <h3 style="color: #fff; font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px;">AI Coach Disabled</h3>
+                            <p style="color: #888; margin-bottom: 35px; font-size: 16px; line-height: 1.6;">
+                                You have disabled AI Analysis in your privacy settings. <br> 
+                                Please enable it to generate professional workout blueprints.
+                            </p>
+                            <a href="./settings.html" style="background-color: #f36100; color: #fff; padding: 15px 35px; border-radius: 3px; text-decoration: none; font-weight: 700; text-transform: uppercase; font-family: 'Oswald', sans-serif; letter-spacing: 1px; transition: 0.3s;">
+                                <i class="fa fa-cog" style="margin-right: 8px;"></i> Go to Settings
+                            </a>
+                        </div>
+                    `;
+                }
+            }
+        });
+    </script>
+    <script src="assets/js/auth.js"></script>
+
+<script src="assets/js/toast.js"></script>
+</body>
+
+</html>

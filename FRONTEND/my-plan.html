@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVICTUS | My Plan</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:300,400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard-common.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/dashboard-pages.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <a href="./index.html" class="sidebar-logo-link">
+            <div class="sidebar-logo-bar"></div>
+            <span class="sidebar-logo-text">INVICTUS</span>
+        </a>
+        <ul class="sidebar-menu">
+            <li><a href="./dashboard.html"><i class="fa fa-th-large"></i> Dashboard</a></li>
+            <li><a href="./my-plan.html" class="active"><i class="fa fa-calendar"></i> My Plan</a></li>
+            <li><a href="./habit.html"><i class="fa fa-calendar"></i> My Habits</a></li>
+            <li><a href="./statistics.html"><i class="fa fa-bar-chart"></i> Statistics</a></li>
+            <li><a href="./ai-coach.html"><i class="fa fa-bolt"></i> AI Coach</a></li>
+            <li><a href="./profile.html"><i class="fa fa-user"></i> Profile</a></li>
+            <li><a href="./leaderboard.html"><i class="fa fa-trophy"></i> Leaderboard</a></li>
+            <li><a href="./settings.html"><i class="fa fa-cog"></i> Settings</a></li>
+            <li><a href="./index.html" class="logout-btn"><i class="fa fa-sign-out"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+
+        <div class="container-fluid">
+            <div class="plan-header-row">
+                <div>
+                    <h2 data-i18="loading" id="planHeaderName" class="font-oswald">Loading...
+                    </h2>
+                    <p data-i18="pleasewait" id="planHeaderDesc" class="plan-header-desc">Please wait...</p>
+                </div>
+            </div>
+
+            <div class="day-tabs" id="dayTabsContainer"></div>
+
+            <div class="row">
+                <div class="col-lg-12" id="exercisesContainer">
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="daily-summary-card">
+                        <h5 data-i18="dailysummary" class="daily-summary-title">Daily
+                            Summary</h5>
+                        <ul class="daily-summary-list">
+                            <li class="daily-summary-list-item">
+                                <span data-i18="totalexercises">Total Exercises:</span> <strong id="summaryTotalEx"
+                                    class="summary-value-white">0</strong>
+                            </li>
+                            <li class="daily-summary-list-item">
+                                <span data-i18="focus">Focus:</span> <strong id="summaryFocus"
+                                    class="summary-value-orange">-</strong>
+                            </li>
+                        </ul>
+                        <button id="finishWorkoutBtn" onclick="completeWorkout()" class="btn btn-block finish-workout-btn">
+                            <i class="fa fa-trophy"></i> <span data-i18n="finishWorkout">Finish Workout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        // 1. Token Yoxlanışı və Axios Ayarları
+        const token = localStorage.getItem('jwtToken');
+        if (!token) {
+            window.location.href = "./login.html";
+        }
+        axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+        const baseUrl = "https://localhost:7196/api";
+
+        // 2. Məşqi Bazaya Göndərən Funksiya
+        // 2. Məşqi Bazaya Göndərən Funksiya (Set əlavə edildi)
+        async function logExercise(exerciseName, muscleGroup, setsInputId, weightInputId, repsInputId, btnElement) {
+            const setsVal = document.getElementById(setsInputId).value;
+            const weightVal = document.getElementById(weightInputId).value;
+            const repsVal = document.getElementById(repsInputId).value;
+
+            // Əgər hər hansı bir xana boşdursa xəbərdarlıq et
+            if (!setsVal || !weightVal || !repsVal) {
+                showToast("Please enter the full number of sets, weights, and reps.", "success");
+                return;
+            }
+
+            try {
+                // Backend-ə göndəriləcək data
+                const payload = {
+                    exerciseName: exerciseName,
+                    muscleGroup: muscleGroup,
+                    sets: parseInt(setsVal),      // Yeni əlavə olunan Set məlumatı
+                    weight: parseFloat(weightVal),
+                    reps: parseInt(repsVal),
+                    date: new Date().toISOString()
+                };
+
+                // POST sorğusu
+                await axios.post(`${baseUrl}/statistics/exercise-log`, payload);
+
+                // Uğurlu olduqda düyməni yaşıl edək
+                btnElement.style.backgroundColor = "#28a745";
+                btnElement.innerHTML = '<i class="fa fa-check-circle"></i>';
+
+                // 1.5 saniyə sonra qutuları təmizlə və düyməni qaytar
+                setTimeout(() => {
+                    btnElement.style.backgroundColor = "#f36100";
+                    btnElement.innerHTML = '<i class="fa fa-check"></i>';
+                    document.getElementById(setsInputId).value = '';
+                    document.getElementById(weightInputId).value = '';
+                    document.getElementById(repsInputId).value = '';
+                }, 1500);
+
+            } catch (error) {
+                console.error("An error occurred:", error);
+                showToast("Could not save data. See console.", "success");
+            }
+        }
+
+        // Günlük məşqi tam bitirən funksiya
+        async function completeWorkout() {
+            if (!currentSelectedDayId) {
+                showToast("Please select a valid workout day first.", "success");
+                return;
+            }
+
+            try {
+                const workoutData = {
+                    workoutDayId: currentSelectedDayId,
+                    date: new Date().toISOString(),
+                    durationMinutes: 60, // Sənin sistemində taymer yoxdur deyə təxmini 60 yazdıq
+                    caloriesBurned: 300  // Təxmini kalori
+                };
+
+                const response = await axios.post(`${baseUrl}/statistics/workout`, workoutData);
+
+                // Backend-dən gələn mesajı göstəririk (+20 XP qazandınız! 🏆)
+                showToast(response.data.message || "Workout completed! +20 XP", "success");
+
+                // Dashboard səhifəsinə geri qayıdırıq ki, təzə statistikanı (1 Məşq, Bu gün) görək
+                setTimeout(() => {
+                    window.location.href = "./dashboard.html";
+                }, 1500);
+
+            } catch (error) {
+                console.error("Məşqi bitirərkən xəta:", error);
+                showToast("An error occurred while finishing the workout.", "error");
+            }
+        }
+
+        // Səhifə yüklənəndə planı çəkmək üçün
+        document.addEventListener('DOMContentLoaded', fetchMyPlan);
+
+        let currentPlanObj = null;
+        let currentSelectedDayId = null; // ƏLAVƏ EDİLƏCƏK KOD
+
+        async function fetchMyPlan() {
+            try {
+                // API ünvanını öz Controllerinə uyğun yaz
+                const response = await axios.get(`${baseUrl}/ai/my-plan`);
+                currentPlanObj = response.data;
+
+                // Header-i yeniləyək
+                document.getElementById('planHeaderName').innerText = currentPlanObj.planName;
+                document.getElementById('planHeaderDesc').innerText = `Səviyyə: ${currentPlanObj.difficulty}`;
+
+                renderDays(currentPlanObj.days);
+
+            } catch (error) {
+                console.error(error);
+                const exContainer = document.getElementById('exercisesContainer');
+                if (error.response && error.response.status === 404) {
+                    exContainer.innerHTML = `
+                <div style="background: #151515; padding: 30px; border-radius: 8px; text-align: center;">
+                    <h4 style="color: #fff; font-family: 'Oswald';">You don't have an active plan</h4>
+                    <p style="color: #888; margin-bottom: 20px;">Go to the AI Coach section to create a custom program for yourself.</p>
+                    <a href="./ai-coach.html" class="btn" style="background: #f36100; color: #fff;">Go to AI Coach</a>
+                </div>`;
+                    document.getElementById('planHeaderName').innerText = "Plan yoxdur";
+                    document.getElementById('planHeaderDesc').innerText = "";
+                } else {
+                    exContainer.innerHTML = "<p style='color: red;'>An error occurred. The data could not be loaded.</p>";
+                }
+            }
+        }
+
+        function renderDays(days) {
+            const tabsContainer = document.getElementById('dayTabsContainer');
+            tabsContainer.innerHTML = '';
+
+            if (!days || days.length === 0) return;
+
+            days.forEach((day, index) => {
+                const tab = document.createElement('div');
+                tab.className = `day-tab ${index === 0 ? 'active' : ''}`;
+                tab.innerText = `Day ${day.dayNumber}: ${day.muscleGroup}`;
+
+                tab.onclick = () => {
+                    document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    currentSelectedDayId = day.id; // <--- YENİ: Seçilən günün ID-sini yadda saxlayırıq. (Əgər səndə ID başqa addadırsa, məs: day.workoutDayId yazarsan)
+                    renderExercises(day.exercises, day.muscleGroup);
+                };
+
+                tabsContainer.appendChild(tab);
+            });
+
+            // <--- YENİ: Səhifə açılanda avtomatik 1-ci günün ID-sini yadda saxlayaq
+            currentSelectedDayId = days[0].id;
+            renderExercises(days[0].exercises, days[0].muscleGroup);
+            // renderDays funksiyasının ən sonuna bunu yaz:
+            // console.log("Backend-dən gələn gün məlumatı: ", days[0]);
+        }
+
+        function renderExercises(exercises, muscleGroup) {
+            const container = document.getElementById('exercisesContainer');
+            container.innerHTML = '';
+
+            // Sağdakı Summary hissəsini yeniləyək
+            document.getElementById('summaryTotalEx').innerText = exercises.length;
+            document.getElementById('summaryFocus').innerText = muscleGroup;
+
+            if (!exercises || exercises.length === 0) {
+                container.innerHTML = "<p style='color: #888;'>There are no exercises for this day (Rest day).</p>";
+                return;
+            }
+
+            exercises.forEach((ex, index) => {
+                // Hər input üçün unikal id yaradırıq ki, düyməyə basanda düzgün xananı oxuya bilək
+                const uniqueId = `ex_${index}`;
+
+                const cardHtml = `
+            <div class="plan-card">
+                <div class="ex-info">
+                    <h5 class="ex-name">${ex.exerciseName}</h5>
+                    <div class="ex-meta">
+                        <span>${ex.sets} Sets</span>
+                        <span>${ex.reps} Reps</span>
+                        <span style="color: #888; font-weight: normal;">${ex.note || 'No special note'}</span>
+                    </div>
+                </div>
+                <div class="log-form" style="display: flex; gap: 5px; align-items: center; padding-right: 15px;">
+                    <input type="number" id="s-${uniqueId}" placeholder="set" style="width: 50px; padding: 5px; background: #222; color: #fff; border: 1px solid #333; border-radius: 4px; text-align: center;">
+                    <input type="number" id="w-${uniqueId}" placeholder="weight" style="width: 55px; padding: 5px; background: #222; color: #fff; border: 1px solid #333; border-radius: 4px; text-align: center;">
+                    <input type="number" id="r-${uniqueId}" placeholder="reps" style="width: 65px; padding: 5px; background: #222; color: #fff; border: 1px solid #333; border-radius: 4px; text-align: center;">
+                    
+                    <button onclick="logExercise('${ex.exerciseName}', '${muscleGroup}', 's-${uniqueId}', 'w-${uniqueId}', 'r-${uniqueId}', this)" 
+                        class="btn btn-sm" style="background: #f36100; color: #fff;">
+                        <i class="fa fa-check"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+                container.innerHTML += cardHtml;
+            });
+        }
+    </script>
+    <script>
+        // 1. TƏRCÜMƏ LÜĞƏTİ VƏ DİL FUNKSİYASI
+        const translations = {
+            en: {
+                loading: "Loading...",
+                pleasewait: "Please wait...",
+                dailysummary: "Daily Summary",
+                totalexercises: "Total Exercises:",
+                focus: "Focus:",
+                finishWorkout: "Finish Workout"
+            },
+            az: {
+                loading: "Yüklənir...",
+                pleasewait: "Zəhmət olmasa gözləyin...",
+                dailysummary: "Günlük Yekun",
+                totalexercises: "Toplam Məşq:",
+                focus: "Fokus:",
+                finishWorkout: "Məşqi Bitir"
+            }
+        };
+
+        function applyLanguage(lang) {
+            if (!translations[lang]) lang = "en";
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerText = translations[lang][key];
+                }
+            });
+        }
+
+        // 2. SƏHİFƏ YÜKLƏNƏNDƏ YADDAŞDAN DİLİ OXU VƏ TƏTBİQ ET
+        document.addEventListener('DOMContentLoaded', () => {
+            // Yaddaşda (localStorage) dil yoxdursa, 'en' qəbul et
+            const savedLang = localStorage.getItem('appLang') || 'en';
+            applyLanguage(savedLang);
+        });
+    </script>
+    <script src="assets/js/auth.js"></script>
+<script src="assets/js/toast.js"></script>
+</body>
+
+</html>
