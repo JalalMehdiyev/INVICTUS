@@ -317,7 +317,10 @@
             e.preventDefault(); // Səhifə yenilənməsinin qarşısını alırıq
 
             // İstifadəçidən e-poçtunu istəyirik
-            const email = prompt("Şifrənizi sıfırlamaq üçün qeydiyyatdan keçdiyiniz e-poçt ünvanını yazın:");
+            const email = await showPrompt(
+                "Şifrənizi sıfırlamaq üçün qeydiyyatdan keçdiyiniz e-poçt ünvanını yazın:",
+                { placeholder: "name@example.com", confirmText: "Göndər", cancelText: "Ləğv et", inputType: "email" }
+            );
 
             // Əgər istifadəçi "Cancel" basarsa və ya boş buraxarsa, heç nə etmirik
             if (!email) return;

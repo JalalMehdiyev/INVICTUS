@@ -215,7 +215,10 @@
 
         // --- Danger Zone: Hesabı Silmək ---
         document.getElementById('deleteAccountBtn').addEventListener('click', async () => {
-            const confirmDelete = confirm("Are you sure? This action CANNOT be undone. All your workout data, habits, and XP will be lost forever.");
+            const confirmDelete = await showConfirm(
+                "Are you sure? This action CANNOT be undone. All your workout data, habits, and XP will be lost forever.",
+                { confirmText: "Delete", cancelText: "Cancel", danger: true }
+            );
 
             if (confirmDelete) {
                 try {

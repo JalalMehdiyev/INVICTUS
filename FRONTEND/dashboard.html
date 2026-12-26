@@ -259,13 +259,19 @@
         }
 
         async function deleteHabit(id) {
-            if (confirm("Bu vərdişi silmək istədiyinizə əminsiniz?")) {
-                try {
-                    await axios.delete(`${baseUrl}/habits/${id}`);
-                    getMyHabits();
-                } catch (error) {
-                    showToast("Silmək mümkün olmadı", "error");
-                }
+            const confirmed = await showConfirm("Bu vərdişi silmək istədiyinizə əminsiniz?", {
+                confirmText: "Sil",
+                cancelText: "Ləğv et",
+                danger: true
+            });
+            if (!confirmed) return;
+
+            try {
+                await axios.delete(`${baseUrl}/habits/${id}`);
+                showToast("Vərdiş arxivləndi.", "success");
+                getMyHabits();
+            } catch (error) {
+                showToast("Silmək mümkün olmadı", "error");
             }
         }
 

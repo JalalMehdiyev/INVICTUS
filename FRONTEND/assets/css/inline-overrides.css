@@ -576,3 +576,106 @@ a.logo-link {
 .custom-toast.success {
     border-left-color: #f36100;
 }
+
+/* --- CUSTOM CONFIRM & PROMPT MODAL --- */
+.custom-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.custom-modal-overlay.show {
+    opacity: 1;
+}
+
+.custom-modal {
+    background: #151515;
+    color: #fff;
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    border-radius: 8px;
+    border: 1px solid #2b2b2b;
+    border-left: 4px solid #f36100;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    transform: translateY(-8px) scale(0.98);
+    transition: transform 0.2s ease;
+}
+
+.custom-modal.danger {
+    border-left-color: #e53935;
+}
+
+.custom-modal-overlay.show .custom-modal {
+    transform: translateY(0) scale(1);
+}
+
+.custom-modal-message {
+    color: #f1f1f1;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 18px 0;
+}
+
+.custom-modal-input {
+    width: 100%;
+    padding: 11px 14px;
+    margin-bottom: 18px;
+    background: #0d0d0d;
+    border: 1px solid #333;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+.custom-modal-input:focus {
+    border-color: #f36100;
+}
+
+.custom-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.custom-modal-btn {
+    padding: 9px 18px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.custom-modal-btn.cancel {
+    background: #262626;
+    color: #ddd;
+    border-color: #3a3a3a;
+}
+
+.custom-modal-btn.cancel:hover {
+    background: #333;
+}
+
+.custom-modal-btn.confirm {
+    background: #f36100;
+    color: #fff;
+}
+
+.custom-modal-btn.confirm.danger {
+    background: #e53935;
+}
+
+.custom-modal-btn.confirm:hover {
+    opacity: 0.9;
+}

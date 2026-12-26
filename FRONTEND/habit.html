@@ -196,13 +196,19 @@
         }
 
         async function deleteHabit(id) {
-            if (!confirm("Bu vərdişi arxivləmək istəyirsən?")) return;
+            const confirmed = await showConfirm("Bu vərdişi arxivləmək istəyirsən?", {
+                confirmText: "Arxivlə",
+                cancelText: "Ləğv et",
+                danger: true
+            });
+            if (!confirmed) return;
 
-            const token = localStorage.getItem('jwtToken'); // DÜZƏLİŞ
+            const token = localStorage.getItem('jwtToken');
             try {
                 await axios.delete(`${baseUrl}/api/Habits/${id}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
+                showToast("Vərdiş arxivləndi.", "success");
                 loadHabits();
             } catch (error) {
                 console.error(error);
