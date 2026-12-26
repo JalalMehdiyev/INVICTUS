@@ -8,7 +8,7 @@ const isLocalHost =
 
 const API_ORIGIN = isLocalHost
     ? 'https://localhost:7196'
-    : 'https://api.invictus.com'; // Deploy etdikdən sonra canlı backend URL-i bura yazılacaq (sonunda / olmadan)
+    : 'https://invictus.flyasp.net';
 
 const CONFIG = {
     API_ORIGIN: API_ORIGIN,
