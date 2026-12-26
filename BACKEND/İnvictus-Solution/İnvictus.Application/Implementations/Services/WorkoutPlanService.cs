@@ -99,17 +99,23 @@ namespace Invictus.Application.Implementations.Services
             if (currentPlan == null)
                 return null;
 
-            // 2. Bu plana aid olan Günləri (WorkoutDays) tapırıq (Id sənin Base modelindən gəlir)
-            var days = await _workoutDayRepo.FindAsync(d => d.WorkoutPlanId == currentPlan.Id);
+            // 2. Bu plana aid olan Günləri (WorkoutDays) tapırıq
+            var days = (await _workoutDayRepo.FindAsync(d => d.WorkoutPlanId == currentPlan.Id)).ToList();
 
-            // 3. Hər günə aid olan Məşqləri (WorkoutExercises) tapıb içinə doldururuq
-            foreach (var day in days)
+            // 3. Bütün günlərin məşqlərini tək SQL sorğusu ilə gətirib (N+1 həlli) qruplaşdırırıq
+            var dayIds = days.Select(d => d.Id).ToList();
+            if (dayIds.Count > 0)
             {
-                var exercises = await _workoutExerciseRepo.FindAsync(e => e.WorkoutDayId == day.Id);
-                day.Exercises = exercises.ToList();
+                var allExercises = await _workoutExerciseRepo.FindAsync(e => dayIds.Contains(e.WorkoutDayId));
+                var exercisesByDayId = allExercises.ToLookup(e => e.WorkoutDayId);
+
+                foreach (var day in days)
+                {
+                    day.Exercises = exercisesByDayId[day.Id].ToList();
+                }
             }
 
-            currentPlan.WorkoutDays = days.ToList();
+            currentPlan.WorkoutDays = days;
 
             return currentPlan;
         }

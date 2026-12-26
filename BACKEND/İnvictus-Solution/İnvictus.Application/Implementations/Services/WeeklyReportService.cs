@@ -33,14 +33,17 @@ namespace Invictus.Application.Implementations.Services
         public async Task SendWeeklyReportsAsync()
         {
             // Yalnız e-mail ayarı açıq olanları tapırıq
-            var userSettings = await _settingsRepo.FindAsync(s => s.EmailReports == true);
+            var userSettings = (await _settingsRepo.FindAsync(s => s.EmailReports == true)).ToList();
+            var userIds = userSettings.Select(s => s.UserId).Distinct().ToList();
+            if (userIds.Count == 0) return;
 
-            foreach (var setting in userSettings)
+            // Bütün uyğun istifadəçiləri tək SQL sorğusu ilə gətiririk (N+1 həlli)
+            var usersById = (await _userRepo.FindAsync(u => userIds.Contains(u.Id)))
+                .ToDictionary(u => u.Id);
+
+            foreach (var userId in userIds)
             {
-                var users = await _userRepo.FindAsync(u => u.Id == setting.UserId);
-                var user = users.FirstOrDefault();
-
-                if (user == null || string.IsNullOrEmpty(user.Email)) continue;
+                if (!usersById.TryGetValue(userId, out var user) || string.IsNullOrEmpty(user.Email)) continue;
 
                 string subject = "INVICTUS | Yeni Həftəyə Hazırsan? 🚀";
                 string htmlBody = GenerateMotivationalTemplate(user.FullName ?? "Çempion");

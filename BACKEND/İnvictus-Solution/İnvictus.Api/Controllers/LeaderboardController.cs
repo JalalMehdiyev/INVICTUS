@@ -34,23 +34,24 @@ namespace Invictus.Api.Controllers
             var currentUserIdString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (!int.TryParse(currentUserIdString, out int currentUserId)) return Unauthorized();
 
-            // Bütün məlumatları çəkirik
+            // Bütün məlumatları çəkirik və sürətli axtarış (O(1)) üçün Dictionary-ə yığırıq
             var allUsers = await _userRepo.GetAllAsync();
-            var allProfiles = await _profileRepo.GetAllAsync();
-            var allSettings = await _settingsRepo.GetAllAsync(); // Ayarları da çəkirik
+            var profilesByUserId = (await _profileRepo.GetAllAsync())
+                .GroupBy(p => p.UserId)
+                .ToDictionary(g => g.Key, g => g.First());
+            var settingsByUserId = (await _settingsRepo.GetAllAsync())
+                .GroupBy(s => s.UserId)
+                .ToDictionary(g => g.Key, g => g.First());
 
             // 2. Məlumatları birləşdiririk və FİLTRLƏYİRİK
             var leaderboard = allUsers
                 .Where(u =>
                 {
-                    // Hər istifadəçinin ayarını tapırıq
-                    var setting = allSettings.FirstOrDefault(s => s.UserId == u.Id);
-
                     // Əgər ayar yoxdursa (default public) VƏ YA PublicProfile == true isə siyahıya salırıq
-                    return setting == null || setting.PublicProfile == true;
+                    return !settingsByUserId.TryGetValue(u.Id, out var setting) || setting.PublicProfile == true;
                 })
                 .Select(u => {
-                    var profile = allProfiles.FirstOrDefault(p => p.UserId == u.Id);
+                    profilesByUserId.TryGetValue(u.Id, out var profile);
                     return new LeaderboardUserDto
                     {
                         UserId = u.Id,

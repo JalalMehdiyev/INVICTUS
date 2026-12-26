@@ -1,5 +1,25 @@
 // js/auth.js
 
+// Qlobal 401 interceptor (dərhal qoşulur; token müddəti bitəndə login-ə yönləndirir)
+if (typeof axios !== 'undefined') {
+    const pagePath = window.location.pathname.toLowerCase();
+    const openPages = ['login.html', 'index.html', 'register.html', 'reset-password.html'];
+    const isOpenPage = openPages.some(page => pagePath.includes(page));
+
+    if (!isOpenPage) {
+        axios.interceptors.response.use(
+            response => response,
+            error => {
+                if (error.response && error.response.status === 401) {
+                    localStorage.removeItem('jwtToken');
+                    window.location.href = './login.html';
+                }
+                return Promise.reject(error);
+            }
+        );
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // 1. LOGOUT (ÇIXIŞ) MƏNTİQİ

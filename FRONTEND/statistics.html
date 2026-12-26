@@ -130,6 +130,17 @@
             headers: { 'Authorization': `Bearer ${token}` }
         });
 
+        axiosInstance.interceptors.response.use(
+            response => response,
+            error => {
+                if (error.response && error.response.status === 401) {
+                    localStorage.removeItem('jwtToken');
+                    window.location.href = './login.html';
+                }
+                return Promise.reject(error);
+            }
+        );
+
         // --- 1. WEIGHT CHART ---
         const ctxWeight = document.getElementById('weightChart').getContext('2d');
         let weightChart = new Chart(ctxWeight, {
