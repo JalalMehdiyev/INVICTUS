@@ -17,3 +17,14 @@ const CONFIG = {
 
 // Əgər qlobal window obyektinə ehtiyac varsa:
 window.CONFIG = CONFIG;
+
+// XSS qorunması üçün HTML escape köməkçi funksiyası
+window.escapeHtml = function (value) {
+    if (value === null || value === undefined) return '';
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+};

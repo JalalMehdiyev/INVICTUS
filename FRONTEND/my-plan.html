@@ -247,14 +247,18 @@
                 // Hər input üçün unikal id yaradırıq ki, düyməyə basanda düzgün xananı oxuya bilək
                 const uniqueId = `ex_${index}`;
 
+                const safeExName = escapeHtml(ex.exerciseName);
+                const safeMuscleGroup = escapeHtml(muscleGroup);
+                const safeNote = escapeHtml(ex.note || 'No special note');
+
                 const cardHtml = `
             <div class="plan-card">
                 <div class="ex-info">
-                    <h5 class="ex-name">${ex.exerciseName}</h5>
+                    <h5 class="ex-name">${safeExName}</h5>
                     <div class="ex-meta">
                         <span>${ex.sets} Sets</span>
                         <span>${ex.reps} Reps</span>
-                        <span style="color: #888; font-weight: normal;">${ex.note || 'No special note'}</span>
+                        <span style="color: #888; font-weight: normal;">${safeNote}</span>
                     </div>
                 </div>
                 <div class="log-form" style="display: flex; gap: 5px; align-items: center; padding-right: 15px;">
@@ -262,7 +266,7 @@
                     <input type="number" id="w-${uniqueId}" placeholder="weight" style="width: 55px; padding: 5px; background: #222; color: #fff; border: 1px solid #333; border-radius: 4px; text-align: center;">
                     <input type="number" id="r-${uniqueId}" placeholder="reps" style="width: 65px; padding: 5px; background: #222; color: #fff; border: 1px solid #333; border-radius: 4px; text-align: center;">
                     
-                    <button onclick="logExercise('${ex.exerciseName}', '${muscleGroup}', 's-${uniqueId}', 'w-${uniqueId}', 'r-${uniqueId}', this)" 
+                    <button data-ex-name="${safeExName}" data-muscle-group="${safeMuscleGroup}" onclick="logExercise(this.dataset.exName, this.dataset.muscleGroup, 's-${uniqueId}', 'w-${uniqueId}', 'r-${uniqueId}', this)" 
                         class="btn btn-sm" style="background: #f36100; color: #fff;">
                         <i class="fa fa-check"></i>
                     </button>

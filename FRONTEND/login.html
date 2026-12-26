@@ -283,20 +283,8 @@
                 // 4. Əgər bura gəlibsə, deməli uğurludur (200 OK)
                 console.log("Cavab:", response.data);
 
-                // ✅ YENİ ƏLAVƏ EDİLƏN HİSSƏ BURADIR ✅
                 // Tokeni yadda saxlayırıq
                 localStorage.setItem('jwtToken', response.data.token);
-
-                // Backend-dən gələn istifadəçinin profil gizlilik məlumatını yaddaşa yazırıq.
-                // (DİQQƏT: 'isPublicProfile' sözünü backendin sənə göndərdiyi ada uyğun dəyiş!)
-                if (response.data.isPublicProfile !== undefined) {
-                    localStorage.setItem('publicProfile', response.data.isPublicProfile);
-                } else {
-                    // Əgər backend login zamanı bu məlumatı göndərmirsə, default olaraq null/false qoya bilərik
-                    // Lakin ən doğrusu backendin bu məlumatı login cavabında göndərməsidir.
-                    console.warn("Backend Login API-də publicProfile məlumatı gəlmədi!");
-                }
-                // =====================================
 
                 showToast("Giriş Uğurludur! 🎉", "success");
 

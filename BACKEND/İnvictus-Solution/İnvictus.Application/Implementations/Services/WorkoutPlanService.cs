@@ -34,16 +34,17 @@ namespace Invictus.Application.Implementations.Services
 
         public async Task<bool> SaveAiGeneratedPlanAsync(int userId, string planText)
         {
-            // 1. İstifadəçinin əvvəlki aktiv planlarını tapıb deaktiv edirik
+            // 1. Əvvəl AI-dən səliqəli DTO alırıq (uğursuz olarsa köhnə planlar dəyişmir)
+            var planDto = await _geminiService.ConvertPlanTextToJsonAsync(planText);
+            if (planDto == null) return false;
+
+            // 2. İstifadəçinin əvvəlki aktiv planlarını tapıb deaktiv edirik
             var existingActivePlans = await _workoutPlanRepo.FindAsync(p => p.UserId == userId && p.IsCurrent);
             foreach (var oldPlan in existingActivePlans)
             {
                 oldPlan.IsCurrent = false;
                 _workoutPlanRepo.Update(oldPlan);
             }
-            // 2. AI-dən səliqəli DTO alırıq
-            var planDto = await _geminiService.ConvertPlanTextToJsonAsync(planText);
-            if (planDto == null) return false;
 
             // 2. DTO-nu sənin Modellərinə (Entity) Map edirik
             var newPlan = new WorkoutPlan

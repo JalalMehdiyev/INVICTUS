@@ -81,7 +81,7 @@ namespace Invictus.Application.Implementations.Services
                 issuer: _configuration["JwtSettings:Issuer"],
                 audience: _configuration["JwtSettings:Audience"],
                 claims: claims,
-                expires: DateTime.Now.AddDays(1),
+                expires: DateTime.UtcNow.AddDays(1),
                 signingCredentials: creds
             );
 
@@ -141,8 +141,17 @@ namespace Invictus.Application.Implementations.Services
             var users = await _userRepository.FindAsync(x => x.Email == dto.Email);
             var user = users.FirstOrDefault();
 
-            // 2. Təhlükəsizlik yoxlamaları
-            if (user == null || user.PasswordResetToken != dto.Token || user.ResetTokenExpires < DateTime.UtcNow)
+            // 2. Təhlükəsizlik yoxlamaları (sabit vaxtlı müqayisə)
+            bool isTokenValid = false;
+            if (!string.IsNullOrEmpty(user?.PasswordResetToken) && !string.IsNullOrEmpty(dto.Token))
+            {
+                var storedBytes = Encoding.UTF8.GetBytes(user.PasswordResetToken);
+                var providedBytes = Encoding.UTF8.GetBytes(dto.Token);
+                isTokenValid = storedBytes.Length == providedBytes.Length &&
+                               CryptographicOperations.FixedTimeEquals(storedBytes, providedBytes);
+            }
+
+            if (user == null || !isTokenValid || user.ResetTokenExpires < DateTime.UtcNow)
             {
                 throw new Exception("Şifrə sıfırlama kodu yanlışdır və ya vaxtı keçib.");
             }

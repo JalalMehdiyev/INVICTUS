@@ -18,13 +18,20 @@ namespace Invictus.Api.Controllers
         private readonly IGenericRepository<User> _user;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IWebHostEnvironment _env;
+        private readonly ILogger<ProfileController> _logger;
 
-        public ProfileController(IGenericRepository<UserProfile> profileRepo, IUnitOfWork unitOfWork, IGenericRepository<User> user,IWebHostEnvironment env)
+        public ProfileController(
+            IGenericRepository<UserProfile> profileRepo,
+            IUnitOfWork unitOfWork,
+            IGenericRepository<User> user,
+            IWebHostEnvironment env,
+            ILogger<ProfileController> logger)
         {
             _profileRepo = profileRepo;
             _unitOfWork = unitOfWork;
             _user = user;
             _env = env;
+            _logger = logger;
         }
 
         [HttpGet]
@@ -113,20 +120,39 @@ namespace Invictus.Api.Controllers
             if (file == null || file.Length == 0)
                 return BadRequest("Fayl seçilməyib.");
 
+            const long maxFileSize = 5 * 1024 * 1024; // 5 MB limit
+            if (file.Length > maxFileSize)
+                return BadRequest("Şəkil ölçüsü maksimum 5 MB ola bilər.");
+
             // 1. Yalnız şəkil fayllarına icazə verək (Təhlükəsizlik üçün)
             var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
-            var fileExtension = Path.GetExtension(file.FileName).ToLower();
+            var fileExtension = Path.GetExtension(file.FileName).ToLowerInvariant();
             if (!allowedExtensions.Contains(fileExtension))
                 return BadRequest("Yalnız JPG və ya PNG formatında şəkillər yükləyə bilərsiniz.");
 
+            // Real fayl başlığı (magic bytes) yoxlaması
+            using (var headerStream = file.OpenReadStream())
+            {
+                var header = new byte[8];
+                int bytesRead = await headerStream.ReadAsync(header, 0, header.Length);
+                bool isJpeg = (fileExtension == ".jpg" || fileExtension == ".jpeg") &&
+                              bytesRead >= 3 && header[0] == 0xFF && header[1] == 0xD8 && header[2] == 0xFF;
+                bool isPng = fileExtension == ".png" &&
+                             bytesRead >= 8 && header[0] == 0x89 && header[1] == 0x50 && header[2] == 0x4E &&
+                             header[3] == 0x47 && header[4] == 0x0D && header[5] == 0x0A && header[6] == 0x1A && header[7] == 0x0A;
+
+                if (!isJpeg && !isPng)
+                    return BadRequest("Yüklənən fayl etibarlı JPG və ya PNG şəkli deyil.");
+            }
+
             try
             {
-                // 2. Faylın adını unikal edirik ki, köhnə şəkillərlə qarışmasın (Məsələn: guid-image.jpg)
+                // 2. Faylın adını unikal edirik ki, köhnə şəkillərlə qarışmasın (Məsələn: guid.jpg)
                 var uniqueFileName = Guid.NewGuid().ToString() + fileExtension;
 
                 // 3. Yadda saxlanacaq tam yol (wwwroot/uploads/...)
-                var uploadsFolder = Path.Combine(_env.WebRootPath, "uploads");
-                // Əgər uploads qovluğu yoxdursa yaratsın (sığorta üçün)
+                var webRoot = _env.WebRootPath ?? Path.Combine(_env.ContentRootPath, "wwwroot");
+                var uploadsFolder = Path.Combine(webRoot, "uploads");
                 if (!Directory.Exists(uploadsFolder)) Directory.CreateDirectory(uploadsFolder);
 
                 var filePath = Path.Combine(uploadsFolder, uniqueFileName);
@@ -138,33 +164,47 @@ namespace Invictus.Api.Controllers
                 }
 
                 // 5. Bazada istifadəçinin profil şəklini yeniləyirik
-                // Brauzerin başa düşəcəyi relativ yol (Məsələn: /uploads/guid.jpg)
                 var relativePath = $"/uploads/{uniqueFileName}";
 
                 var profiles = await _profileRepo.FindAsync(p => p.UserId == userId);
                 var profile = profiles.FirstOrDefault();
+                string? oldImageUrl = null;
 
                 if (profile == null)
                 {
-                    // Nadir halda profil yoxdursa yaradırıq
                     profile = new UserProfile { UserId = userId, ProfileImageUrl = relativePath };
                     await _profileRepo.AddAsync(profile);
                 }
                 else
                 {
-                    // Varsa köhnə şəkli silə də bilərik (yer tutmasın deyə), amma hələlik sadəcə yolunu dəyişək
+                    oldImageUrl = profile.ProfileImageUrl;
                     profile.ProfileImageUrl = relativePath;
                     _profileRepo.Update(profile);
                 }
 
                 await _unitOfWork.SaveChangesAsync();
 
-                // Frontend-ə yeni şəklin yolunu qaytarırıq ki, dərhal göstərsin
+                // Köhnə şəkli yalnız yeni fayl uğurla saxlanandan sonra silirik
+                if (!string.IsNullOrEmpty(oldImageUrl) && oldImageUrl.StartsWith("/uploads/", StringComparison.OrdinalIgnoreCase))
+                {
+                    try
+                    {
+                        var oldFilePath = Path.Combine(uploadsFolder, Path.GetFileName(oldImageUrl));
+                        if (System.IO.File.Exists(oldFilePath))
+                            System.IO.File.Delete(oldFilePath);
+                    }
+                    catch (Exception deleteEx)
+                    {
+                        _logger.LogWarning(deleteEx, "Could not delete old profile image {OldImageUrl}.", oldImageUrl);
+                    }
+                }
+
                 return Ok(new { imageUrl = relativePath });
             }
             catch (Exception ex)
             {
-                return StatusCode(500, $"Şəkil yüklənərkən xəta: {ex.Message}");
+                _logger.LogError(ex, "UploadPhoto failed for user {UserId}.", userId);
+                return StatusCode(500, "Şəkil yüklənərkən xəta baş verdi.");
             }
         }
         [HttpPut("change-password")]

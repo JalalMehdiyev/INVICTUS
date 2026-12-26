@@ -19,15 +19,27 @@ namespace Invictus.Api.Controllers
         private readonly IGenericRepository<UserSetting> _settingsRepo;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IGenericRepository<User> _userRepo;
+        private readonly IGenericRepository<WorkoutLog> _workoutLogRepo;
+        private readonly IGenericRepository<UserProfile> _profileRepo;
+        private readonly IWebHostEnvironment _env;
+        private readonly ILogger<SettingsController> _logger;
 
         public SettingsController(
             IGenericRepository<UserSetting> settingsRepo,
             IUnitOfWork unitOfWork,
-            IGenericRepository<User> userRepo)
+            IGenericRepository<User> userRepo,
+            IGenericRepository<WorkoutLog> workoutLogRepo,
+            IGenericRepository<UserProfile> profileRepo,
+            IWebHostEnvironment env,
+            ILogger<SettingsController> logger)
         {
             _settingsRepo = settingsRepo;
             _unitOfWork = unitOfWork;
             _userRepo = userRepo;
+            _workoutLogRepo = workoutLogRepo;
+            _profileRepo = profileRepo;
+            _env = env;
+            _logger = logger;
         }
 
         private int GetUserId()
@@ -96,15 +108,46 @@ namespace Invictus.Api.Controllers
         [HttpDelete("delete-account")]
         public async Task<IActionResult> DeleteAccount()
         {
-            int userId = GetUserId(); // Artıq ID-ni birbaşa metodumuzla alırıq
+            int userId = GetUserId();
             var users = await _userRepo.FindAsync(u => u.Id == userId);
             var user = users.FirstOrDefault();
 
             if (user == null) return NotFound("İstifadəçi tapılmadı");
 
+            // Köhnə profil şəklinin yolunu silinməzdən əvvəl saxlayırıq
+            var profiles = await _profileRepo.FindAsync(p => p.UserId == userId);
+            var oldImageUrl = profiles.FirstOrDefault()?.ProfileImageUrl;
+
+            // Migration dəyişmədən Restrict FK xətasının qarşısını almaq üçün əvvəl WorkoutLog-ları silirik
+            var workoutLogs = (await _workoutLogRepo.FindAsync(w => w.UserId == userId)).ToList();
+            foreach (var log in workoutLogs)
+            {
+                _workoutLogRepo.Delete(log);
+            }
+            if (workoutLogs.Count > 0)
+            {
+                await _unitOfWork.SaveChangesAsync();
+            }
+
             // İstifadəçini bazadan silirik
             _userRepo.Delete(user);
             await _unitOfWork.SaveChangesAsync();
+
+            // Varsa profil şəklini diskdən silirik
+            if (!string.IsNullOrEmpty(oldImageUrl) && oldImageUrl.StartsWith("/uploads/", StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    var webRoot = _env.WebRootPath ?? Path.Combine(_env.ContentRootPath, "wwwroot");
+                    var imagePath = Path.Combine(webRoot, "uploads", Path.GetFileName(oldImageUrl));
+                    if (System.IO.File.Exists(imagePath))
+                        System.IO.File.Delete(imagePath);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning(ex, "Could not delete profile image for deleted user {UserId}.", userId);
+                }
+            }
 
             return Ok(new { message = "Hesabınız həmişəlik silindi." });
         }

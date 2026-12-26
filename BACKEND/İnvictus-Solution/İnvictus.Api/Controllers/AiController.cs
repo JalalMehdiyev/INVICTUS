@@ -14,15 +14,20 @@ namespace Invictus.Api.Controllers
     public class AiController : ControllerBase
     {
         private readonly IConfiguration _configuration;
-        private readonly HttpClient _httpClient;
-        private readonly IWorkoutPlanService _workoutPlanService; // YENİ: Service-i bura əlavə etdik
+        private readonly IHttpClientFactory _httpClientFactory;
+        private readonly IWorkoutPlanService _workoutPlanService;
+        private readonly ILogger<AiController> _logger;
 
-        // Constructor-u yenilədik
-        public AiController(IConfiguration configuration, IWorkoutPlanService workoutPlanService)
+        public AiController(
+            IConfiguration configuration,
+            IHttpClientFactory httpClientFactory,
+            IWorkoutPlanService workoutPlanService,
+            ILogger<AiController> logger)
         {
             _configuration = configuration;
-            _httpClient = new HttpClient();
+            _httpClientFactory = httpClientFactory;
             _workoutPlanService = workoutPlanService;
+            _logger = logger;
         }
 
         // ==========================================
@@ -58,12 +63,14 @@ namespace Invictus.Api.Controllers
 
             try
             {
-                var response = await _httpClient.PostAsync(endpoint, content);
+                var httpClient = _httpClientFactory.CreateClient();
+                var response = await httpClient.PostAsync(endpoint, content);
                 var responseString = await response.Content.ReadAsStringAsync();
 
                 if (!response.IsSuccessStatusCode)
                 {
-                    return StatusCode(500, $"Google xətası: {response.StatusCode} - {responseString}");
+                    _logger.LogError("Gemini API error: {StatusCode} - {Body}", response.StatusCode, responseString);
+                    return StatusCode(502, "AI xidməti ilə əlaqə zamanı xəta baş verdi.");
                 }
 
                 using JsonDocument doc = JsonDocument.Parse(responseString);
@@ -77,7 +84,8 @@ namespace Invictus.Api.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, $"Daxili xəta: {ex.Message}");
+                _logger.LogError(ex, "AskAi failed.");
+                return StatusCode(500, "Daxili xəta baş verdi.");
             }
         }
 
@@ -113,7 +121,8 @@ namespace Invictus.Api.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, $"Daxili xəta: {ex.Message}");
+                _logger.LogError(ex, "SavePlan failed for user {UserId}.", userId);
+                return StatusCode(500, "Daxili xəta baş verdi.");
             }
         }
         [HttpGet("my-plan")]
@@ -160,7 +169,8 @@ namespace Invictus.Api.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, $"Daxili xəta: {ex.Message}");
+                _logger.LogError(ex, "GetMyPlan failed for user {UserId}.", userId);
+                return StatusCode(500, "Daxili xəta baş verdi.");
             }
         }
     }

@@ -125,13 +125,16 @@
                     const user = topUsers[i];
                     const avatarUrl = user.profileImageUrl.startsWith('http') ? user.profileImageUrl : urlOrigin + user.profileImageUrl;
 
+                    const safeName = escapeHtml(user.fullName);
+                    const safeLocation = escapeHtml(user.location || 'Bilinmir');
+                    const safeAvatarUrl = escapeHtml(avatarUrl);
                     const itemHtml = `
                         <div class="rank-item">
                             <div class="r-number">${user.rank}</div>
-                            <img src="${avatarUrl}" class="r-avatar"> 
+                            <img src="${safeAvatarUrl}" class="r-avatar"> 
                             <div class="r-info">
-                                <h6 style="margin: 0; color: #fff;">${user.fullName}</h6>
-                                <span style="font-size: 12px; color: #888;">${user.location || 'Bilinmir'}</span>
+                                <h6 style="margin: 0; color: #fff;">${safeName}</h6>
+                                <span style="font-size: 12px; color: #888;">${safeLocation}</span>
                             </div>
                             <div class="r-score">${user.totalXP} XP</div>
                         </div>

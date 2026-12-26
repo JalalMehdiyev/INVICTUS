@@ -317,7 +317,7 @@
                 </div>
             `;
                     actionButton = `
-                <button onclick="restoreHabit('${name}')" class="btn btn-sm" style="border: 1px solid #28a745; color: #28a745; background:transparent;">
+                <button data-habit-name="${escapeHtml(name)}" onclick="restoreHabit(this.dataset.habitName)" class="btn btn-sm" style="border: 1px solid #28a745; color: #28a745; background:transparent;">
                     <i class="fa fa-refresh"></i> Bərpa Et
                 </button>
             `;
@@ -328,7 +328,7 @@
                 <div style="display: flex; align-items: center;">
                     ${leftIcon}
                     <div>
-                        <h6 style="${nameStyle} margin:0;">${name}</h6>
+                        <h6 style="${nameStyle} margin:0;">${escapeHtml(name)}</h6>
                         ${currentView === 'active' ? '<small style="color:#666; font-size:12px;">Gündəlik Hədəf</small>' : '<small style="color:#666;">Arxivlənib</small>'}
                     </div>
                 </div>

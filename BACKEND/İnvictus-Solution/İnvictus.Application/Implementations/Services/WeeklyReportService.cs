@@ -1,9 +1,11 @@
 ﻿using Invictus.Application.Abstractions.Repositories.Generic;
 using Invictus.Application.Abstractions.Services;
 using Invictus.Domain.Entities;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -14,15 +16,18 @@ namespace Invictus.Application.Implementations.Services
         private readonly IGenericRepository<UserSetting> _settingsRepo;
         private readonly IGenericRepository<User> _userRepo;
         private readonly IEmailService _emailService;
+        private readonly IConfiguration _configuration;
 
         public WeeklyReportService(
             IGenericRepository<UserSetting> settingsRepo,
             IGenericRepository<User> userRepo,
-            IEmailService emailService)
+            IEmailService emailService,
+            IConfiguration configuration)
         {
             _settingsRepo = settingsRepo;
             _userRepo = userRepo;
             _emailService = emailService;
+            _configuration = configuration;
         }
 
         public async Task SendWeeklyReportsAsync()
@@ -46,10 +51,14 @@ namespace Invictus.Application.Implementations.Services
 
         private string GenerateMotivationalTemplate(string userName)
         {
+            var safeUserName = WebUtility.HtmlEncode(userName);
+            var frontendBaseUrl = (_configuration["FrontendSettings:BaseUrl"] ?? "https://invictus-nine-rho.vercel.app").TrimEnd('/');
+            var dashboardUrl = $"{frontendBaseUrl}/dashboard.html";
+
             return $@"
             <div style='background-color: #000000; color: #ffffff; font-family: Arial, sans-serif; padding: 40px 20px; text-align: center;'>
                 <h1 style='color: #f36100; font-weight: 900; letter-spacing: 2px;'>INVICTUS</h1>
-                <h2 style='color: #ffffff;'>Salam, {userName}!</h2>
+                <h2 style='color: #ffffff;'>Salam, {safeUserName}!</h2>
                 <p style='color: #a9a9a9; font-size: 16px; max-width: 500px; margin: 0 auto;'>
                     Yeni bir həftə, yeni bir başlanğıc deməkdir. Keçən həftə nə qədər məşq etməyindən asılı olmayaraq, 
                     sabahkı gün özünü sübut etmək üçün yeni bir şansdır. Hədəflərinə çatmaq üçün sadəcə başla və davamlı ol!
@@ -60,7 +69,7 @@ namespace Invictus.Application.Implementations.Services
                     <p style='font-size: 18px; margin: 10px 0;'>""Bəhanələr kalori yandırmır.""</p>
                 </div>
 
-                <a href='#' style='display: inline-block; background-color: #f36100; color: #ffffff; text-decoration: none; padding: 12px 30px; font-weight: bold; border-radius: 4px; margin-top: 20px;'>
+                <a href='{dashboardUrl}' style='display: inline-block; background-color: #f36100; color: #ffffff; text-decoration: none; padding: 12px 30px; font-weight: bold; border-radius: 4px; margin-top: 20px;'>
                     KEEP GOING
                 </a>
             </div>";

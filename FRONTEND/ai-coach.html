@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="assets/css/inline-overrides.css" type="text/css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.7/purify.min.js"></script>
     <script src="assets/js/config.js"></script>
 </head>
 
@@ -207,7 +208,7 @@
 
                 // 4. Cavabı ekrana yazdırırıq
                 // YENİ VƏ SƏLİQƏLİ HALI:
-                responseText.innerHTML = marked.parse(res.data.answer);
+                responseText.innerHTML = DOMPurify.sanitize(marked.parse(res.data.answer));
                 document.getElementById('savePlanBtn').style.display = 'block';
                 document.getElementById('downloadPdfBtn').style.display = 'block';
                 window.currentAiPlanText = res.data.answer;
